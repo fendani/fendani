@@ -7,6 +7,8 @@
 <!-- Préconnexion Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=Inter:wght@300..800&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Work+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 
 <!-- Importation des quatre polices -->
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@1,2&f[]=sentient@1,2&display=swap" rel="stylesheet">
@@ -687,6 +689,183 @@
             min-width: 0;
         }
 
+.editorial-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #ffffff;
+    color: #1f2428;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.editorial-header-top {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.editorial-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.editorial-brand-link {
+    text-decoration: none;
+    color: #18181b;
+}
+
+.editorial-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+ text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: block;
+    line-height: 1.05;
+}
+
+.editorial-divider {
+    width: 1px;
+    height: 22px;
+    background-color: #d4d4d8;
+  line-height: 1.05;
+}
+
+.editorial-subtitle {
+font-family: 'Crimson Pro', serif;
+    font-size: 0.85rem;
+font-style: italic;
+font-weight: 400;
+    letter-spacing: -0.02em;
+    color: #000000;
+    margin: -0.05rem 0 0 0;
+}
+
+.editorial-nav {
+font-family: 'DM Sans';
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    flex-wrap: wrap;
+}
+
+.editorial-nav a {
+    text-decoration: none;
+    color: #000000;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding-bottom: 0.2rem;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+ margin: 0.28rem 0 0 0;
+}
+
+.editorial-nav a:hover {
+    color: var(--secondary-color);
+    border-bottom-color: var(--secondary-color);
+}
+
+.editorial-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.editorial-count {
+    font-size: 0.76rem;
+    color: #52525b;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.editorial-search-toggle {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    padding: 0.5rem 0.95rem;
+    font-family: 'DM Sans';
+    font-size: 0.56rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background-color 0.2s ease;
+}
+
+.editorial-search-toggle:hover {
+    background-color: var(--secondary-color);
+}
+
+.editorial-search-drawer {
+    display: none;
+font-family: 'DM Sans';
+    background-color: #fafaf9;
+    border-top: 1px solid #eceae4;
+    padding: 0.75rem 1.5rem;
+}
+
+.editorial-search-drawer.is-open {
+    display: block;
+}
+
+.editorial-search-bar {
+    max-width: 640px;
+    margin: 0 auto;
+    box-shadow: none;
+    border: 1px solid #d4d4d8;
+    border-radius: 2px;
+    background: #ffffff;
+}
+
+.search-bar input::placeholder {
+    color: #345958;
+font-family: 'Crimson Pro';
+font-size: 0.81rem;
+    font-style: regular;
+}
+
+.search-bar button {
+    padding: 0.48rem 1.15rem;
+    border: none;
+    background-color: #345958; /* Bleu-vert grisé assorti au placeholder */
+    color: #ffffff;
+  font-family: 'DM Sans';
+font-size: 0.61rem;
+    font-weight: 800;
+  letter-spacing: 0.09em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.search-bar button:hover {
+    background-color: #234647; /* Nuance plus foncée au survol */
+}
+
+@media (max-width: 900px) {
+    .editorial-header-top {
+        padding: 0.75rem 1rem;
+        gap: 0.85rem;
+    }
+
+    .editorial-nav {
+        order: 3;
+        width: 100%;
+        gap: 1rem;
+        padding-top: 0.35rem;
+        border-top: 1px solid #f4f4f5;
+    }
+}
+
         .disco-wrapper[data-view="list"] .disco-album-title {
             font-size: 0.92rem;
         }
@@ -891,25 +1070,36 @@
 <body>
 
     <!-- En-tête avec Moteur de Recherche -->
-    <header>
-    <div class="header-container">
-        <!-- Titre + Sous-titre à gauche -->
-        <div class="header-left">
-            <a href="#" class="header-title-link">
-                <h1>Fendani</h1>
+   <header class="editorial-header">
+    <div class="editorial-header-top">
+        <div class="editorial-brand">
+            <a href="#" class="editorial-brand-link">
+                <span class="editorial-title">fendani</span>
             </a>
-            <p class="header-subtitle">L'encyclopédie de culture gitane.</p>
+            <span class="editorial-divider" aria-hidden="true"></span>
+            <p class="editorial-subtitle">L'encyclopédie de culture gitane</p>
         </div>
 
-        <!-- Barre de recherche au centre -->
-        <form class="search-bar" action="#" method="GET">
-            <input type="search" name="q" placeholder="Rechercher une personnalité, un événement..." required>
+        <nav class="editorial-nav" aria-label="Navigation principale">
+            <a href="#">Accueil</a>
+            <a href="#categories">Catégories</a>
+            <a href="#featured-box">Article du jour</a>
+            <a href="#recent-list">Récents</a>
+        </nav>
+
+        <div class="editorial-actions">
+            <span id="articles-count" class="editorial-count"></span>
+            <button type="button" class="editorial-search-toggle" id="toggle-search-btn" aria-expanded="false" aria-controls="editorial-search-drawer">
+                Rechercher
+            </button>
+        </div>
+    </div>
+
+    <div class="editorial-search-drawer" id="editorial-search-drawer">
+        <form class="search-bar editorial-search-bar" action="#" method="GET">
+            <input type="search" name="q" placeholder="Rechercher une personnalité, une œuvre, un événement..." required>
             <button type="submit">Rechercher</button>
         </form>
-
-        <!-- Compteur à droite, bien À L'INTÉRIEUR de .header-container -->
-        <span id="articles-count" class="header-articles-count"></span>
-
         <div id="search-suggestions" class="search-suggestions"></div>
     </div>
 </header>
@@ -2611,6 +2801,21 @@ function setDiscoView(wrapperId, view, btnElement) {
         }
     }
 }
+
+const toggleSearchBtn = document.getElementById('toggle-search-btn');
+const searchDrawer = document.getElementById('editorial-search-drawer');
+
+if (toggleSearchBtn && searchDrawer) {
+    toggleSearchBtn.addEventListener('click', () => {
+        const isOpen = searchDrawer.classList.toggle('is-open');
+        toggleSearchBtn.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) {
+            const input = searchDrawer.querySelector('input[type="search"]');
+            if (input) setTimeout(() => input.focus(), 50);
+        }
+    });
+}
+
 function updateHeroVideo() {
     const heroVideo = document.getElementById('home-hero-video');
     if (!heroVideo) return;

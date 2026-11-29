@@ -1,461 +1,2620 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fendani – Préfixes</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400;1,6..72,700&display=swap" rel="stylesheet">
+<!-- Préconnexion Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<style>
-:root {
-    --primary: #29185e;
-    --accent: #4b26c8;
-    --success: #4b26c8;
-    --warning: #9868d8;
-    --bg: #f0edff;
-    --card-bg: #ffffff;
-    --text: #211747;
-    --text-light: #88849b;
-    --border: #e8e2fa;
-    --shadow: 0 8px 28px rgba(41,24,94,.06);
-}
+<!-- Importation des quatre polices -->
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@1,2&f[]=sentient@1,2&display=swap" rel="stylesheet">
 
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: "DM Sans", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-}
-
-header {
-    background: var(--primary);
-    color: white;
-    text-align: center;
-    padding: 42px 20px 55px;
-    border-radius: 0 0 30px 30px;
-}
-
-header h1 {
-    font: 700 clamp(32px,5vw,48px) "Newsreader",serif;
-    margin: 0;
-}
-
-header p {
-    opacity: .8;
-    margin-top: 8px;
-    font-size: 14px;
-}
-
-.container {
-    width: min(100% - 32px, 1000px);
-    margin: -25px auto 50px;
-    position: relative;
-}
-
-.intro {
-    background: white;
-    padding: 22px;
-    border-radius: 18px;
-    box-shadow: var(--shadow);
-    margin-bottom: 20px;
-    line-height: 1.7;
-    font-size: 15px;
-}
-
-.search-box {
-    background: white;
-    padding: 8px;
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    margin-bottom: 18px;
-}
-
-#search {
-    width: 100%;
-    border: 0;
-    outline: none;
-    padding: 15px;
-    background: #f8f7fd;
-    border-radius: 10px;
-    font: 16px "DM Sans";
-    color: var(--text);
-}
-
-.alphabet {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-    background: white;
-    padding: 12px;
-    border-radius: 14px;
-    margin-bottom: 20px;
-}
-
-.alphabet button {
-    border: 0;
-    background: #f0edff;
-    color: var(--primary);
-    border-radius: 7px;
-    padding: 8px 11px;
-    cursor: pointer;
-    font-weight: 600;
-}
-
-.alphabet button.active,
-.alphabet button:hover {
-    background: var(--accent);
-    color: white;
-}
-
-.counter {
-    text-align: center;
-    color: var(--text-light);
-    font-size: 13px;
-    margin-bottom: 18px;
-}
-
-#prefix-list {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 15px;
-}
-
-.prefix-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 17px;
-    padding: 20px;
-    box-shadow: var(--shadow);
-    cursor: pointer;
-    transition: .2s;
-}
-
-.prefix-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
-}
-
-.prefix-name {
-    font: 700 27px "Newsreader",serif;
-    color: var(--primary);
-}
-
-.prefix-origin {
-    color: var(--warning);
-    font-size: 13px;
-    margin-top: 7px;
-}
-
-.prefix-meaning {
-    color: var(--text);
-    font-size: 15px;
-    margin-top: 10px;
-}
-
-#detail {
-    display: none;
-}
-
-.back {
-    border: 0;
-    background: var(--primary);
-    color: white;
-    padding: 12px 18px;
-    border-radius: 10px;
-    margin-bottom: 18px;
-    cursor: pointer;
-    font: 600 14px "DM Sans";
-}
-
-.detail-card {
-    background: white;
-    border-radius: 20px;
-    padding: clamp(20px,4vw,38px);
-    border-top: 5px solid var(--accent);
-    box-shadow: var(--shadow);
-}
-
-.detail-name {
-    font: 700 42px "Newsreader",serif;
-    color: var(--primary);
-}
-
-.detail-section {
-    background: #faf9ff;
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 17px;
-    margin-top: 17px;
-    line-height: 1.7;
-}
-
-.detail-title {
-    display: block;
-    color: var(--text-light);
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .7px;
-    margin-bottom: 8px;
-}
-
-.example {
-    border-left: 4px solid var(--warning);
-    background: #fffdf5;
-}
-
-.example-word {
-    font: 700 19px "Newsreader",serif;
-    color: var(--primary);
-}
-
-.example-translation {
-    color: var(--accent);
-    margin-top: 5px;
-}
-
-.empty {
-    text-align: center;
-    padding: 35px;
-    color: var(--text-light);
-}
-
-@media(max-width:600px) {
-    #prefix-list {
-        grid-template-columns: 1fr;
-    }
-
-    header {
-        padding: 35px 16px 45px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <h1>Les préfixes</h1>
-    <p>Fendani · Dictionnaire bilingue français-caló</p>
-</header>
-
-<div class="container">
-
-    <div class="search-box" id="search-box">
-        <input
-            id="search"
-            type="text"
-            placeholder="Par ex: anti-, -tion, -ique..."
-            onkeydown="if(event.key === 'Enter') chercherEtOuvrir()"
-        >
-    </div>
-
-    <div id="detail">
-        <button class="back" onclick="retour()">
-            ← Retour à la recherche
-        </button>
-
-        <div class="detail-card" id="detail-content"></div>
-    </div>
-
-</div>
-
-<script src="prefixes.js"></script>
-
-<script>
-
-
-function echapper(texte) {
-    return String(texte ?? "").replace(/[&<>"']/g, c => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[c]);
-}
-
-// Autorise l'italique et le gras
-function afficherTexte(texte) {
-    return echapper(texte)
-        .replace(/&lt;em&gt;/g, "<em>")
-        .replace(/&lt;\/em&gt;/g, "</em>")
-        .replace(/&lt;strong&gt;/g, "<strong>")
-        .replace(/&lt;\/strong&gt;/g, "</strong>");
-}
-
-// Recherche et ouverture de la fiche
-function chercherEtOuvrir() {
-
-    const recherche = document
-        .getElementById("search")
-        .value.trim().toLowerCase();
-
-    if (!recherche) return;
-
-    const p = prefixes.find(x =>
-        x.prefixe.toLowerCase() === recherche
-    );
-
-    if (!p) {
-        alert("Aucun préfixe ou suffixe trouvé.");
-        return;
-    }
-
-    window.location.hash =
-        "/prefixe/" + encodeURIComponent(p.prefixe);
-}
-
-// Routeur
-function gererNavigation() {
-
-    const hash = window.location.hash;
-
-    if (hash.startsWith("#/prefixe/")) {
-
-        const valeur = decodeURIComponent(
-            hash.slice("#/prefixe/".length)
-        );
-
-        const p = prefixes.find(
-            x => x.prefixe === valeur
-        );
-
-        if (p) {
-            ouvrir(p);
-        } else {
-            retour();
+    <title>Fendani - L'Encyclopédie de culture gitane.</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #16a085;
+            --accent-color: #e74c3c;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --card-bg: #ffffff;
         }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'General Sans', sans-serif;
+            line-height: 1.45;
+            font-weight: 400;
+        }
+
+.hero-video-banner {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 54px); /* Hauteur de l'écran moins l'en-tête */
+    overflow: hidden;
+    background: #000;
+}
+
+.hero-video-banner iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 56.25vw; /* Ratio 16:9 */
+    min-height: 100%;
+    min-width: 177.77vh; /* Évite les bandes noires sur tous les formats d'écran */
+    transform: translate(-50%, -50%);
+    border: 0;
+    pointer-events: none; /* Empêche le survol YouTube de gêner le défilement */
+}
+
+        /* En-tête & Recherche */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.7rem 1.25rem;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        /* Conteneur Titre + Sous-titre (à gauche, sur la même ligne) */
+        .header-left {
+            display: flex;
+            align-items: baseline;
+            gap: 0.85rem;
+        }
+
+        .header-title-link {
+            text-decoration: none;
+            color: white;
+            letter-spacing: -1.8px;
+            font-weight: 900;
+            display: inline-block;
+        }
+
+        h1 {
+            margin-bottom: 0;
+            font-size: 1.6rem;
+        }
+
+        .header-subtitle {
+            margin-bottom: 0;
+            font-size: 0.82rem;
+            opacity: 0.9;
+        }
+
+        /* Style pour les notes de bas de page en exposant */
+        sup {
+            font-size: 0.7rem;
+            margin-left: 0.15rem;
+        }
+
+        sup a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        sup a:hover {
+            text-decoration: underline;
+        }
+
+        /* Barre de recherche (au centre) */
+        .search-bar {
+            display: flex;
+            flex: 1;
+            max-width: 460px;
+            margin: 0 auto;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 0.48rem 1rem;
+            border: none;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-bar button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0 1.2rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover {
+            background-color: #117a65;
+        }
+
+        /* INTRODUCTION DES ARTICLES */
+        .introduction {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            font-weight: 400;
+            color: #52616b;
+            margin: 0 0 1.5rem 0;
+            text-align: justify;
+            padding: 0 0 0.8rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* GRANDS TITRES */
+        .article-content h2 {
+            font-size: 1.45rem;
+            color: var(--primary-color);
+            margin: 1.8rem 0 0.9rem 0;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        /* SOUS-TITRES */
+        .article-content h3 {
+            font-size: 1.18rem;
+            color: #34495e;
+            margin: 1.5rem 0 0.65rem 0;
+        }
+
+        /* TITRES SECONDAIRES */
+        .article-content h4 {
+            font-size: 1rem;
+            color: var(--secondary-color);
+            margin: 1.2rem 0 0.5rem 0;
+        }
+
+        /* PARAGRAPHES */
+        .article-content p {
+            font-size: 0.98rem;
+            line-height: 1.2;
+            margin-bottom: 0.95rem;
+            text-align: justify;
+        }
+
+        /* CITATIONS */
+        .article-content blockquote {
+            margin: 1.4rem 0.75rem;
+            padding: 0.8rem 1.2rem;
+            border-left: 4px solid var(--secondary-color);
+            background: #f1f5f5;
+            font-style: italic;
+            color: #52616b;
+            line-height: 1.55;
+        }
+
+        /* ENCADRÉS INFORMATIFS */
+        .encadre {
+            background: #edf7f5;
+            border-left: 4px solid var(--secondary-color);
+            padding: 0.95rem;
+            margin: 1.15rem 0;
+            border-radius: 5px;
+        }
+
+        /* Disposition Principale */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        /* Articles & Contenu Principal */
+        main section {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 1.25rem;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 0.4rem;
+            font-size: 1.25rem;
+        }
+
+        #daily-text {
+            margin-top: 0.4rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .featured-article {
+            display: flow-root;
+            overflow-wrap: break-word;
+        }
+
+        .featured-article p {
+            text-align: justify;
+        }
+
+        .featured-article img {
+            width: 145px;
+            max-width: 38%;
+            height: auto;
+            float: left;
+            object-fit: contain;
+            margin: 0.35rem 1rem 0.6rem 0;
+            border-radius: 5px;
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .featured-article img {
+                width: 105px;
+                max-width: 38%;
+                margin-right: 0.7rem;
+            }
+        }
+
+        /* Sidebar & Calendrier Éphéméride */
+        aside {
+            display: flex;
+            text-align: justify;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .widget {
+            background: var(--card-bg);
+            padding: 1.1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .calendar-header {
+            background: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 0.42rem;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 0.75rem;
+        }
+
+        small {
+            font-size: 0.6em;
+            font-weight: 400;
+        }
+
+        .ephemeris-list {
+            list-style: none;
+        }
+
+        .ephemeris-item {
+            margin-bottom: 0.7rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .ephemeris-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.16rem 0.45rem;
+            font-size: 0.72rem;
+            font-weight: bold;
+            border-radius: 3px;
+            color: white;
+            margin-bottom: 0.25rem;
+        }
+
+        .badge-birth { background-color: #27ae60; }
+        .badge-death { background-color: var(--accent-color); }
+        .badge-history { background-color: #2980b9; }
+        .badge-culture { background-color: #8e44ad; }
+
+        .ephemeris-year {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .disco-wrapper {
+            position: relative;
+            margin: 1rem 0 1.4rem 0;
+        }
+
+        .disco-controls {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 1px solid rgba(44, 62, 80, 0.1);
+        }
+
+        .disco-view-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            margin-right: auto;
+        }
+
+        .disco-view-btn {
+            position: relative;
+            border: none;
+            background: transparent;
+            padding: 0.15rem 0;
+            font-family: 'General Sans', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #718096;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .disco-view-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .disco-view-btn.is-active {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .disco-view-btn.is-active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -0.45rem;
+            height: 2px;
+            background: var(--secondary-color);
+        }
+
+        .disco-arrow {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(44, 62, 80, 0.18);
+            background: #ffffff;
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .disco-arrow:hover:not(:disabled) {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .disco-arrow:disabled {
+            opacity: 0.25;
+            cursor: default;
+        }
+
+        .disco-wrapper:not([data-view="strip"]) .disco-arrow {
+            display: none;
+        }
+
+        .disco-strip {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            overflow-x: auto;
+            padding: 0.3rem 0.2rem 0.9rem 0.2rem;
+            scroll-snap-type: x proximity;
+            scrollbar-width: none;
+        }
+
+        .disco-strip::-webkit-scrollbar {
+            display: none;
+        }
+
+        .disco-piece {
+            flex: 0 0 160px;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .disco-piece:hover {
+            transform: translateY(-2px);
+        }
+
+        .disco-frame {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            border-radius: 2px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f3efe6 0%, #e6dfd1 100%);
+            box-shadow: 0 6px 16px -10px rgba(44, 62, 80, 0.22);
+        }
+
+        .disco-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .disco-piece:hover .disco-frame img {
+            transform: scale(1.03);
+        }
+
+        .disco-year {
+            position: absolute;
+            bottom: 0.4rem;
+            left: 0.4rem;
+            padding: 0.1rem 0.38rem;
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            color: #ffffff;
+            background: rgba(44, 62, 80, 0.78);
+            backdrop-filter: blur(4px);
+            border-radius: 2px;
+        }
+
+        .disco-album-title {
+            font-family: 'Sentient', serif;
+            font-style: italic;
+            font-size: 0.95rem;
+            line-height: 1.2;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .disco-album-title a {
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .disco-album-title a:hover {
+            color: var(--secondary-color);
+            border-bottom-color: var(--secondary-color);
+        }
+
+        .disco-sub {
+            font-size: 0.75rem;
+            color: #718096;
+            letter-spacing: 0.02em;
+            line-height: 1.3;
+        }
+
+        .disco-honour {
+            font-size: 0.72rem;
+            color: #8c6712;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .disco-honour::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #d4af37;
+            flex-shrink: 0;
+        }
+
+        .art-piece {
+            flex: 0 0 200px;
+            gap: 0.35rem;
+        }
+
+        .art-frame {
+            width: 200px;
+            height: 155px;
+            background: #f4f1ea;
+        }
+
+        .art-frame img {
+            object-fit: contain;
+            padding: 0.3rem;
+        }
+
+        .art-artist {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .disco-nomination {
+            color: #8c6712;
+            font-weight: 500;
+        }
+
+        .disco-wrapper[data-view="grid"] .disco-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 160px);
+            justify-content: center;
+            align-items: start;
+            gap: 1.3rem 1.2rem;
+            overflow-x: visible;
+            padding: 0.2rem 0 0.4rem 0;
+        }
+
+        .disco-wrapper[data-view="grid"] .disco-piece {
+            width: 160px;
+            flex: none;
+            gap: 0.4rem;
+        }
+
+        .disco-wrapper[data-view="grid"] .art-piece {
+            width: 200px;
+        }
+
+        .disco-wrapper[data-view="grid"] .disco-strip:has(.art-piece) {
+            grid-template-columns: repeat(auto-fill, 200px);
+        }
+
+        .disco-wrapper[data-view="list"] .disco-strip {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            overflow-x: visible;
+            padding: 0;
+        }
+
+        .disco-wrapper[data-view="list"] .disco-piece {
+            flex: none;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            justify-items: start;
+            align-items: start;
+            gap: 0.3rem 1.2rem;
+            padding: 0.8rem 0.2rem;
+            border: none;
+            border-bottom: 1px solid rgba(44, 62, 80, 0.09);
+            background: transparent;
+            transform: none;
+        }
+
+        .disco-wrapper[data-view="list"] .disco-piece:last-child {
+            border-bottom: none;
+        }
+
+        .disco-wrapper[data-view="list"] .disco-piece:hover {
+            transform: none;
+            background: rgba(22, 160, 133, 0.025);
+        }
+
+        .disco-wrapper[data-view="list"] .disco-frame {
+            grid-column: 1;
+            grid-row: 1 / span 10;
+            width: 54px;
+            height: 54px;
+            flex-shrink: 0;
+            box-shadow: none;
+            justify-self: start;
+            align-self: start;
+            overflow: visible;
+            background: transparent;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+        }
+
+        .disco-wrapper[data-view="list"] .disco-frame img {
+            width: 54px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .disco-wrapper[data-view="list"] .art-frame {
+            width: auto;
+            height: 54px;
+        }
+
+        .disco-wrapper[data-view="list"] .art-frame img {
+            width: 70px;
+            height: 54px;
+            object-fit: contain;
+            padding: 0.15rem;
+            background: #f4f1ea;
+        }
+
+        .disco-wrapper[data-view="list"] .disco-year {
+            position: static;
+            display: inline-block;
+            padding: 0.12rem 0.45rem;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            color: var(--primary-color);
+            background: rgba(44, 62, 80, 0.07);
+            backdrop-filter: none;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .disco-wrapper[data-view="list"] .disco-piece > :not(.disco-frame):not(.disco-honour-card) {
+            grid-column: 2;
+            justify-self: start;
+            align-self: start;
+            text-align: left;
+            min-width: 0;
+        }
+
+        .disco-wrapper[data-view="list"] .disco-album-title {
+            font-size: 0.92rem;
+        }
+
+        .disco-wrapper[data-view="list"] .disco-piece > .disco-honour-card {
+            grid-column: 3;
+            justify-self: start;
+            align-self: start;
+            max-width: 100%;
+            width: fit-content;
+        }
+
+        .disco-wrapper[data-view="list"] .disco-piece {
+            grid-auto-flow: row;
+        }
+
+        .disco-wrapper[data-view="list"] .disco-piece > .disco-honour-card + .disco-honour-card {
+            grid-column: 3;
+            justify-self: start;
+            align-self: start;
+            margin-top: 0.2rem;
+        }
+
+        @media (max-width: 720px) {
+            .disco-wrapper[data-view="list"] .disco-piece {
+                grid-template-columns: minmax(0, 1fr);
+                justify-items: start;
+                align-items: start;
+            }
+
+            .disco-wrapper[data-view="list"] .disco-frame,
+            .disco-wrapper[data-view="list"] .disco-piece > :not(.disco-frame):not(.disco-honour-card),
+            .disco-wrapper[data-view="list"] .disco-piece > .disco-honour-card,
+            .disco-wrapper[data-view="list"] .disco-piece > .disco-honour-card + .disco-honour-card {
+                grid-column: 1;
+                grid-row: auto;
+                justify-self: start;
+                align-self: start;
+            }
+
+            .disco-wrapper[data-view="list"] .disco-piece > .disco-honour-card {
+                margin-top: 0.3rem;
+            }
+        }
+
+        .disco-honour-card {
+            display: inline-flex;
+            align-items: left;
+            gap: 0.45rem;
+            padding: 0.35rem 0.5rem;
+            background: linear-gradient(135deg, #fffdf7 0%, #f9f3e3 100%);
+            border: 1px solid #e6d5a8;
+            border-left: 3px solid #c59b27;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .disco-honour-card svg {
+            flex-shrink: 0;
+        }
+
+        .disco-honour-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.08rem;
+            line-height: 1.2;
+        }
+
+        .disco-honour-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #9e7616;
+        }
+
+        .disco-honour-desc {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #2d3748;
+        }
+
+        .disco-honour-win {
+            background: linear-gradient(135deg, #fdf6df 0%, #f5e5b8 100%);
+            border: 1px solid #d4af37;
+            border-left: 4px solid #b8860b;
+            box-shadow: 0 2px 6px rgba(184, 134, 11, 0.14);
+        }
+
+        .disco-honour-emerald {
+            background: linear-gradient(135deg, #f3faf6 0%, #e2f3ea 100%);
+            border: 1px solid #b7e0ca;
+            border-left: 4px solid #2f855a;
+            box-shadow: 0 2px 6px rgba(47, 133, 90, 0.1);
+        }
+
+        .disco-honour-odeon {
+            background: linear-gradient(135deg, #f4f8fb 0%, #e6eff7 100%);
+            border: 1px solid #bdd3e8;
+            border-left: 4px solid #2b6cb0;
+            box-shadow: 0 2px 6px rgba(43, 108, 176, 0.1);
+        }
+
+        .disco-honour-emerald .disco-honour-badge {
+            background: #2f855a;
+            color: #f7fafc;
+        }
+
+        .disco-honour-odeon .disco-honour-badge {
+            background: #2b6cb0;
+            color: #f8fafc;
+        }
+
+        .disco-honour-emerald .disco-honour-title {
+            color: #1c4532;
+        }
+
+        .disco-honour-odeon .disco-honour-title {
+            color: #1a365d;
+        }
+
+        .disco-honour-card.disco-honour-win.disco-honour-emerald .disco-honour-title {
+            color: #1c4532;
+        }
+
+        .disco-honour-card.disco-honour-win.disco-honour-odeon .disco-honour-title {
+            color: #1a365d;
+        }
+
+        .disco-honour-emerald .disco-honour-desc,
+        .disco-honour-odeon .disco-honour-desc {
+            color: #1a202c;
+        }
+
+        .disco-honour-badge {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #fffdf7;
+            background: #b8860b;
+            padding: 0.08rem 0.32rem;
+            border-radius: 3px;
+            margin-bottom: 0.08rem;
+        }
+
+        .disco-honour-card,
+        .disco-honour-card * {
+            text-align: left;
+        }
+
+        .disco-honour-win .disco-honour-title {
+            color: #7c5809;
+            font-size: 0.74rem;
+        }
+
+        .disco-honour-win .disco-honour-desc {
+            color: #1a202c;
+        }
+
+        .art-meta {
+            margin: 0.1rem 0 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+            font-size: 0.7rem;
+            line-height: 1.25;
+            color: #5a6778;
+        }
+
+        .art-meta > div {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .art-meta dt {
+            font-weight: 600;
+            color: #718096;
+            flex-shrink: 0;
+        }
+
+        .art-meta dd {
+            margin: 0;
+        }
+
+.header-articles-count {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    white-space: nowrap;
+}
+
+        footer {
+            text-align: center;
+            padding: 1.25rem;
+            background-color: var(--primary-color);
+            color: white;
+            margin-top: 2.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- En-tête avec Moteur de Recherche -->
+    <header>
+    <div class="header-container">
+        <!-- Titre + Sous-titre à gauche -->
+        <div class="header-left">
+            <a href="#" class="header-title-link">
+                <h1>Fendani</h1>
+            </a>
+            <p class="header-subtitle">L'encyclopédie de culture gitane.</p>
+        </div>
+
+        <!-- Barre de recherche au centre -->
+        <form class="search-bar" action="#" method="GET">
+            <input type="search" name="q" placeholder="Rechercher une personnalité, un événement..." required>
+            <button type="submit">Rechercher</button>
+        </form>
+
+        <!-- Compteur à droite, bien À L'INTÉRIEUR de .header-container -->
+        <span id="articles-count" class="header-articles-count"></span>
+
+        <div id="search-suggestions" class="search-suggestions"></div>
+    </div>
+</header>
+    <!-- Bannière vidéo plein écran (uniquement sur l'accueil) -->
+    <section id="home-hero-video" class="hero-video-banner">
+        <iframe
+            src="https://www.youtube.com/embed/dPahemTObww?autoplay=1&mute=1&loop=1&playlist=dPahemTObww&controls=0&showinfo=0&rel=0&playsinline=1"
+            title="Vidéo de présentation"
+            allow="autoplay; fullscreen; encrypted-media"
+            allowfullscreen>
+        </iframe>
+    </section>
+
+    <!-- Conteneur Principal -->
+    <div class="container">
+        
+        <!-- Zone des Articles (Main) -->
+        <main>
+            <!-- Section de l'article du jour dynamisé -->
+            <section class="featured-article" id="featured-box">
+                <h2>Article du jour</h2>
+
+                <h3 id="daily-title" style="font-size: 1.1rem; margin-bottom: 0.4rem;">Chargement...</h3>
+
+                <!-- Image de l'article du jour -->
+                <img id="daily-image" src="" alt="">
+
+                <p id="daily-text" style="margin-top: 0.4rem;"></p>
+
+                <a id="daily-link" href="#"
+                   style="color: var(--secondary-color); display: inline-block;
+                   margin-top: 0.75rem; font-weight: bold; text-decoration: none; font-size: 0.92rem;">
+                   Lire la suite →
+                </a>
+            </section>
+
+            <!-- Section des articles récents triés dynamiquement -->
+            <section>
+                <h2>Articles récents</h2>
+                <ul id="recent-list">
+                    <!-- Rempli dynamiquement par le JavaScript -->
+                </ul>
+            </section>
+        </main>
+
+        <!-- Barre Latérale avec le Calendrier Éphéméride (Aside) -->
+        <aside>
+            <div class="widget">
+                <h2>Éphéméride du Jour</h2>
+                <div class="calendar-header" id="current-date">
+                    Chargement...
+                </div>
+            </div>
+                
+            <div class="widget">
+                <h2>Anniversaires</h2>
+                
+                <ul class="ephemeris-list">
+                    <!-- Personnalité : Naissance Rmq -->
+                    <li class="ephemeris-item">
+                        <span class="badge badge-birth">Naissance - Personnalité gitane</span><br> 
+                        <span class="ephemeris-year">1483</span> — <a href="#martin-luther" style="color: var(--primary-color); font-weight: bold; text-decoration: underline;">Martin Luther</a>, théologien allemand et père du protestantisme.
+                    </li>
+
+                    <!-- Personnalité : Naissance Fr -->
+                    <li class="ephemeris-item">
+                        <span class="badge badge-death">Naissance - Personnalité française</span><br> 
+                        <span class="ephemeris-year">1891</span> — <a href="#arthur-rimbaud" style="color: var(--primary-color); font-weight: bold; text-decoration: underline;">Arthur Rimbaud</a>, poète français majeur (<i>Le Bateau ivre</i>), mort à l'âge de 37 ans.
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Widget Catégories -->
+            <div class="widget">
+                <h2>Catégories</h2>
+                <p style="font-size: 0.85rem; color: #666; margin-bottom: 0.6rem;">
+                    Explorez les portraits par mot-clé thématique, métier ou origine.
+                </p>
+                <a href="#categories" style="color: var(--secondary-color); font-weight: bold; text-decoration: none; font-size: 0.9rem;">
+                    Voir toutes les catégories →
+                </a>
+            </div>
+
+            <!-- Widget supplémentaire -->
+            <div class="widget">
+                <h2>Le saviez-vous ?</h2>
+                <p style="font-size: 0.88rem;">Le plus ancien livre imprimé daté conservé au monde est le <i>Sutra du Diamant</i>, un texte bouddhique imprimé en Chine en l'an 868 après J.-C.</p>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer>
+        <p><small>&copy; 2026 Fendani — Contenu disponible sous licence Creative Commons.</small></p>
+    </footer>
+
+    <!-- Liaison avec la base d'articles -->
+    <script src="database.js"></script>
+
+<script>
+const today = new Date();
+
+const dateText = today.toLocaleDateString('fr-FR', {
+    day: 'numeric',
+    month: 'long'
+});
+
+const saints = {
+    // JANVIER
+    "1-1": "Sainte Marie, Mère de Dieu",
+    "2-1": "Saint Basile et Saint Grégoire",
+    "3-1": "Sainte Geneviève",
+    "4-1": "Saint Odilon",
+    "5-1": "Saint Édouard",
+    "6-1": "Saint Mélaine",
+    "7-1": "Saint Raymond",
+    "8-1": "Saint Lucien",
+    "9-1": "Sainte Alix",
+    "10-1": "Saint Guillaume",
+    "11-1": "Saint Paulin",
+    "12-1": "Sainte Tatiana",
+    "13-1": "Sainte Yvette",
+    "14-1": "Sainte Nina",
+    "15-1": "Saint Rémi",
+    "16-1": "Saint Marcel",
+    "17-1": "Sainte Roseline",
+    "18-1": "Sainte Prisca",
+    "19-1": "Saint Marius",
+    "20-1": "Saint Sébastien",
+    "21-1": "Sainte Agnès",
+    "22-1": "Saint Vincent",
+    "23-1": "Saint Barnard",
+    "24-1": "Saint François de Sales",
+    "25-1": "Saint Paul",
+    "26-1": "Sainte Paule",
+    "27-1": "Sainte Angèle",
+    "28-1": "Saint Thomas d'Aquin",
+    "29-1": "Saint Gildas",
+    "30-1": "Sainte Martine",
+    "31-1": "Sainte Marcelle",
+
+    // FÉVRIER
+    "1-2": "Sainte Ella",
+    "2-2": "Saint Théophane",
+    "3-2": "Saint Blaise",
+    "4-2": "Sainte Véronique",
+    "5-2": "Sainte Agathe",
+    "6-2": "Saint Gaston",
+    "7-2": "Sainte Eugénie",
+    "8-2": "Sainte Jacqueline",
+    "9-2": "Sainte Apolline",
+    "10-2": "Saint Arnaud",
+    "11-2": "Notre-Dame de Lourdes",
+    "12-2": "Saint Félix",
+    "13-2": "Sainte Béatrice",
+    "14-2": "Saint Valentin",
+    "15-2": "Saint Claude",
+    "16-2": "Sainte Julienne",
+    "17-2": "Saint Alexis",
+    "18-2": "Sainte Bernadette",
+    "19-2": "Saint Gabin",
+    "20-2": "Sainte Aimée",
+    "21-2": "Saint Pierre-Damien",
+    "22-2": "Sainte Isabelle",
+    "23-2": "Saint Lazare",
+    "24-2": "Saint Modeste",
+    "25-2": "Saint Roméo",
+    "26-2": "Saint Nestor",
+    "27-2": "Sainte Honorine",
+    "28-2": "Saint Romain",
+    "29-2": "Saint Auguste",
+
+    // MARS
+    "1-3": "Saint Aubin",
+    "2-3": "Saint Charles",
+    "3-3": "Saint Guénolé",
+    "4-3": "Saint Casimir",
+    "5-3": "Sainte Olive",
+    "6-3": "Sainte Colette",
+    "7-3": "Sainte Félicité",
+    "8-3": "Saint Jean",
+    "9-3": "Sainte Françoise",
+    "10-3": "Saint Vivien",
+    "11-3": "Sainte Rosine",
+    "12-3": "Sainte Justine",
+    "13-3": "Saint Rodrigue",
+    "14-3": "Sainte Mathilde",
+    "15-3": "Sainte Louise",
+    "16-3": "Sainte Bénédicte",
+    "17-3": "Saint Patrice",
+    "18-3": "Saint Cyrille",
+    "19-3": "Saint Joseph",
+    "20-3": "Saint Herbert",
+    "21-3": "Sainte Clémence",
+    "22-3": "Sainte Léa",
+    "23-3": "Saint Victorien",
+    "24-3": "Sainte Catherine",
+    "25-3": "Saint Humbert",
+    "26-3": "Sainte Larissa",
+    "27-3": "Saint Habib",
+    "28-3": "Saint Gontran",
+    "29-3": "Sainte Gwladys",
+    "30-3": "Saint Amédée",
+    "31-3": "Saint Benjamin",
+
+    // AVRIL
+    "1-4": "Saint Hugues",
+    "2-4": "Sainte Sandrine",
+    "3-4": "Saint Richard",
+    "4-4": "Saint Isidore",
+    "5-4": "Sainte Irène",
+    "6-4": "Saint Marcellin",
+    "7-4": "Saint Jean-Baptiste",
+    "8-4": "Sainte Julie",
+    "9-4": "Saint Gauthier",
+    "10-4": "Saint Fulbert",
+    "11-4": "Saint Stanislas",
+    "12-4": "Saint Jules",
+    "13-4": "Sainte Ida",
+    "14-4": "Saint Maxime",
+    "15-4": "Saint Paterne",
+    "16-4": "Saint Benoît-Joseph",
+    "17-4": "Saint Anicet",
+    "18-4": "Saint Parfait",
+    "19-4": "Sainte Emma",
+    "20-4": "Sainte Odette",
+    "21-4": "Saint Anselme",
+    "22-4": "Saint Alexandre",
+    "23-4": "Saint Georges",
+    "24-4": "Saint Fidèle",
+    "25-4": "Saint Marc",
+    "26-4": "Sainte Alida",
+    "27-4": "Sainte Zita",
+    "28-4": "Sainte Valérie",
+    "29-4": "Sainte Catherine de Sienne",
+    "30-4": "Saint Robert",
+
+    // MAI
+    "1-5": "Saint Jérémie",
+    "2-5": "Saint Boris",
+    "3-5": "Saint Philippe et Saint Jacques",
+    "4-5": "Saint Sylvain",
+    "5-5": "Sainte Judith",
+    "6-5": "Sainte Prudence",
+    "7-5": "Sainte Gisèle",
+    "8-5": "Saint Désiré",
+    "9-5": "Saint Pacôme",
+    "10-5": "Sainte Solange",
+    "11-5": "Sainte Estelle",
+    "12-5": "Saint Achille",
+    "13-5": "Sainte Rolande",
+    "14-5": "Saint Matthias",
+    "15-5": "Sainte Denise",
+    "16-5": "Saint Honoré",
+    "17-5": "Saint Pascal",
+    "18-5": "Saint Éric",
+    "19-5": "Saint Yves",
+    "20-5": "Saint Bernardin",
+    "21-5": "Saint Constantin",
+    "22-5": "Saint Émile",
+    "23-5": "Saint Didier",
+    "24-5": "Saint Donatien",
+    "25-5": "Sainte Sophie",
+    "26-5": "Saint Bérenger",
+    "27-5": "Saint Augustin",
+    "28-5": "Saint Germain",
+    "29-5": "Saint Aymard",
+    "30-5": "Saint Ferdinand",
+    "31-5": "Sainte Perrine",
+
+    // JUIN
+    "1-6": "Saint Justin",
+    "2-6": "Sainte Blandine",
+    "3-6": "Saint Kévin",
+    "4-6": "Sainte Clotilde",
+    "5-6": "Saint Igor",
+    "6-6": "Saint Norbert",
+    "7-6": "Saint Gilbert",
+    "8-6": "Saint Médard",
+    "9-6": "Sainte Diane",
+    "10-6": "Saint Landry",
+    "11-6": "Saint Barnabé",
+    "12-6": "Saint Guy",
+    "13-6": "Saint Antoine de Padoue",
+    "14-6": "Saint Élisée",
+    "15-6": "Sainte Germaine",
+    "16-6": "Saint Jean-François",
+    "17-6": "Saint Hervé",
+    "18-6": "Saint Léonce",
+    "19-6": "Saint Romuald",
+    "20-6": "Saint Silvère",
+    "21-6": "Saint Rodolphe",
+    "22-6": "Saint Alban",
+    "23-6": "Sainte Audrey",
+    "24-6": "Saint Jean-Baptiste",
+    "25-6": "Saint Prosper",
+    "26-6": "Saint Anthelme",
+    "27-6": "Saint Fernand",
+    "28-6": "Saint Irénée",
+    "29-6": "Saint Pierre et Saint Paul",
+    "30-6": "Saint Martial",
+
+    // JUILLET
+    "1-7": "Saint Thierry",
+    "2-7": "Saint Martinien",
+    "3-7": "Saint Thomas",
+    "4-7": "Saint Florent",
+    "5-7": "Saint Antoine",
+    "6-7": "Sainte Mariette",
+    "7-7": "Saint Raoul",
+    "8-7": "Saint Thibaut",
+    "9-7": "Sainte Amandine",
+    "10-7": "Saint Ulrich",
+    "11-7": "Saint Benoît",
+    "12-7": "Saint Olivier",
+    "13-7": "Saint Henri",
+    "14-7": "Sainte Camille",
+    "15-7": "Saint Donald",
+    "16-7": "Notre-Dame du Mont-Carmel",
+    "17-7": "Sainte Charlotte",
+    "18-7": "Saint Frédéric",
+    "19-7": "Saint Arsène",
+    "20-7": "Sainte Marina",
+    "21-7": "Saint Victor",
+    "22-7": "Sainte Marie-Madeleine",
+    "23-7": "Sainte Brigitte",
+    "24-7": "Sainte Christine",
+    "25-7": "Saint Jacques",
+    "26-7": "Sainte Anne et Saint Joachim",
+    "27-7": "Sainte Nathalie",
+    "28-7": "Saint Samson",
+    "29-7": "Sainte Marthe",
+    "30-7": "Sainte Juliette",
+    "31-7": "Saint Ignace de Loyola",
+
+    // AOÛT
+    "1-8": "Saint Alphonse",
+    "2-8": "Saint Julien",
+    "3-8": "Sainte Lydie",
+    "4-8": "Saint Jean-Marie Vianney",
+    "5-8": "Saint Abel",
+    "6-8": "Saint Octavien",
+    "7-8": "Saint Gaétan",
+    "8-8": "Saint Dominique",
+    "9-8": "Saint Amour",
+    "10-8": "Saint Laurent",
+    "11-8": "Sainte Claire",
+    "12-8": "Sainte Clarisse",
+    "13-8": "Saint Hippolyte",
+    "14-8": "Saint Évrard",
+    "15-8": "Sainte Marie",
+    "16-8": "Saint Armel",
+    "17-8": "Saint Hyacinthe",
+    "18-8": "Sainte Hélène",
+    "19-8": "Saint Jean-Eudes",
+    "20-8": "Saint Bernard",
+    "21-8": "Saint Christophe",
+    "22-8": "Saint Fabrice",
+    "23-8": "Sainte Rose",
+    "24-8": "Saint Barthélemy",
+    "25-8": "Saint Louis",
+    "26-8": "Sainte Natacha et Saint Adrien",
+    "27-8": "Sainte Monique",
+    "28-8": "Saint Augustin",
+    "29-8": "Sainte Sabine",
+    "30-8": "Saint Fiacre",
+    "31-8": "Saint Aristide",
+
+    // SEPTEMBRE
+    "1-9": "Saint Gilles",
+    "2-9": "Sainte Ingrid",
+    "3-9": "Saint Grégoire",
+    "4-9": "Sainte Rosalie",
+    "5-9": "Sainte Raïssa",
+    "6-9": "Saint Bertrand",
+    "7-9": "Sainte Reine",
+    "8-9": "Saint Adrien",
+    "9-9": "Saint Alain",
+    "10-9": "Sainte Inès",
+    "11-9": "Saint Adelphe",
+    "12-9": "Saint Apollinaire",
+    "13-9": "Saint Aimé",
+    "14-9": "Saint Cyprien",
+    "15-9": "Saint Roland",
+    "16-9": "Sainte Édith",
+    "17-9": "Saint Renaud",
+    "18-9": "Sainte Nadège",
+    "19-9": "Sainte Émilie",
+    "20-9": "Saint Davy",
+    "21-9": "Saint Matthieu",
+    "22-9": "Saint Maurice",
+    "23-9": "Saint Constant",
+    "24-9": "Sainte Thècle",
+    "25-9": "Saint Hermann",
+    "26-9": "Saint Côme et Saint Damien",
+    "27-9": "Saint Vincent de Paul",
+    "28-9": "Saint Venceslas",
+    "29-9": "Saint Michel",
+    "30-9": "Saint Jérôme",
+
+    // OCTOBRE
+    "1-10": "Sainte Thérèse de Lisieux",
+    "2-10": "Saint Léger",
+    "3-10": "Saint Gérard",
+    "4-10": "Saint François d'Assise",
+    "5-10": "Sainte Fleur",
+    "6-10": "Saint Bruno",
+    "7-10": "Saint Serge",
+    "8-10": "Sainte Pélagie",
+    "9-10": "Saint Denis",
+    "10-10": "Saint Ghislain",
+    "11-10": "Saint Firmin",
+    "12-10": "Saint Wilfried",
+    "13-10": "Saint Géraud",
+    "14-10": "Saint Juste",
+    "15-10": "Sainte Thérèse d'Avila",
+    "16-10": "Sainte Edwige",
+    "17-10": "Saint Baudouin",
+    "18-10": "Saint Luc",
+    "19-10": "Saint René",
+    "20-10": "Sainte Adeline",
+    "21-10": "Sainte Céline",
+    "22-10": "Sainte Élodie",
+    "23-10": "Saint Jean",
+    "24-10": "Saint Florentin",
+    "25-10": "Saint Crépin",
+    "26-10": "Saint Dimitri",
+    "27-10": "Sainte Émeline",
+    "28-10": "Saint Simon et Saint Jude",
+    "29-10": "Saint Narcisse",
+    "30-10": "Saint Bienvenue",
+    "31-10": "Saint Quentin",
+
+    // NOVEMBRE
+    "1-11": "Tous les Saints",
+    "2-11": "Commémoration des fidèles défunts",
+    "3-11": "Saint Hubert",
+    "4-11": "Saint Charles Borromée",
+    "5-11": "Sainte Sylvie",
+    "6-11": "Sainte Bertille",
+    "7-11": "Sainte Carine",
+    "8-11": "Saint Geoffroy",
+    "9-11": "Saint Théodore",
+    "10-11": "Saint Léon le Grand",
+    "11-11": "Saint Martin de Tours",
+    "12-11": "Saint Christian",
+    "13-11": "Saint Brice",
+    "14-11": "Saint Sidoine",
+    "15-11": "Saint Albert",
+    "16-11": "Sainte Marguerite",
+    "17-11": "Sainte Élisabeth",
+    "18-11": "Sainte Aude",
+    "19-11": "Saint Tanguy",
+    "20-11": "Saint Edmond",
+    "21-11": "Sainte Marie",
+    "22-11": "Sainte Cécile",
+    "23-11": "Saint Clément",
+    "24-11": "Sainte Flora",
+    "25-11": "Sainte Catherine",
+    "26-11": "Sainte Delphine",
+    "27-11": "Saint Séverin",
+    "28-11": "Saint Jacques",
+    "29-11": "Saint Saturnin",
+    "30-11": "Saint André",
+
+    // DÉCEMBRE
+    "1-12": "Saint Éloi",
+    "2-12": "Sainte Viviane",
+    "3-12": "Saint François Xavier",
+    "4-12": "Sainte Barbe",
+    "5-12": "Saint Gérald",
+    "6-12": "Saint Nicolas",
+    "7-12": "Saint Ambroise",
+    "8-12": "Sainte Marie",
+    "9-12": "Saint Pierre",
+    "10-12": "Saint Romaric",
+    "11-12": "Saint Daniel",
+    "12-12": "Saint Corentin",
+    "13-12": "Sainte Lucie",
+    "14-12": "Sainte Odile",
+    "15-12": "Sainte Ninon",
+    "16-12": "Sainte Alice",
+    "17-12": "Saint Gaël",
+    "18-12": "Saint Gatien",
+    "19-12": "Saint Urbain",
+    "20-12": "Saint Théophile",
+    "21-12": "Saint Pierre",
+    "22-12": "Sainte Françoise-Xavière",
+    "23-12": "Saint Armand",
+    "24-12": "Sainte Adèle",
+    "25-12": "Saint Emmanuel",
+    "26-12": "Saint Étienne",
+    "27-12": "Saint Jean",
+    "28-12": "Saint Gaspard",
+    "29-12": "Saint David",
+    "30-12": "Saint Roger",
+    "31-12": "Saint Sylvestre"
+};
+
+const key = `${today.getDate()}-${today.getMonth() + 1}`;
+const saint = saints[key] || "Saint du jour";
+
+document.getElementById('current-date').innerHTML = `
+    <strong>${dateText}</strong>
+    <br>
+    <span style="font-size: 0.85rem; font-weight: normal;">
+        ${saint}
+    </span>
+`;
+
+const container = document.querySelector('.container');
+const mainSection = document.querySelector('main');
+const sidebar = document.querySelector('aside');
+
+function initHomeContent() {
+    if (!articlesRepository || articlesRepository.length === 0) return;
+
+    const randomIndex = Math.floor(Math.random() * articlesRepository.length);
+    const dailyArticle = articlesRepository[randomIndex];
+
+    document.getElementById('daily-title').textContent = dailyArticle.title;
+
+    const dailyImage = document.getElementById('daily-image');
+    const imgUrl = dailyArticle.image || (dailyArticle.infobox && dailyArticle.infobox.image);
+
+    if (imgUrl) {
+        dailyImage.src = imgUrl;
+        dailyImage.alt = dailyArticle.title;
+        dailyImage.style.display = 'block';
     } else {
+        dailyImage.style.display = 'none';
+    }
 
-        document.getElementById("detail").style.display = "none";
-        document.getElementById("search-box").style.display = "block";
+    document.getElementById('daily-text').innerHTML =
+        dailyArticle.content.substring(0, 310) + '...';
 
+    document.getElementById('daily-link').href = `#${dailyArticle.id}`;
+
+    const recentListContainer = document.getElementById('recent-list');
+    recentListContainer.innerHTML = '';
+
+    const sortedArticles = [...articlesRepository]
+        .sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate))
+        .slice(0, 3);
+
+    sortedArticles.forEach(article => {
+        const li = document.createElement('li');
+        li.style.marginBottom = '1rem';
+        li.style.paddingBottom = '1rem';
+        li.style.borderBottom = '1px dashed #eee';
+        li.style.display = 'flex';
+        li.style.gap = '0.8rem';
+        li.style.alignItems = 'flex-start';
+
+        const imgUrl = article.image || (article.infobox && article.infobox.image) || '';
+        const kw = Array.isArray(article.keywords) ? article.keywords : [];
+        const isOeuvre = kw.length >= 4 && kw[0].toLowerCase() === "oeuvre";
+
+        let profession = isOeuvre
+            ? `oeuvre ${kw[1].toLowerCase()} de ${formatPersonName(kw[2])} ${formatPersonName(kw[3])}`.trim()
+            : "Personnalité";
+        let nationalité = "";
+        let genre = "homme";
+
+        if (article.keywords && Array.isArray(article.keywords)) {
+            if (article.keywords.some(k => k.toLowerCase() === 'femme')) {
+                genre = "femme";
+            }
+        }
+
+        if (article.infobox && article.infobox.details) {
+            article.infobox.details.forEach(detail => {
+                const label = detail.label.toLowerCase();
+                const val = detail.value;
+
+                if ((label.includes('profession') || label.includes('activité') || label.includes('occupation')) && profession === "Personnalité") {
+                    const firstPart = val.split(/,|\b<br\s*\/?>\b/i)[0];
+                    profession = firstPart.trim();
+                }
+
+                if (label.includes('nationalité') || label.includes('pays d\'origine')) {
+                    const natLower = val.toLowerCase();
+                    if (genre === "femme") {
+                        if (natLower.includes('français')) nationalité = "française";
+                        else if (natLower.includes('italien')) nationalité = "italienne";
+                        else if (natLower.includes('espagnol')) nationalité = "espagnole";
+                        else if (natLower.includes('brésilien')) nationalité = "brésilienne";
+                        else if (natLower.includes('allemand')) nationalité = "allemande";
+                        else if (natLower.includes('américain')) nationalité = "américaine";
+                        else if (natLower.includes('algérien')) nationalité = "algérienne";
+                        else if (natLower.includes('marocain')) nationalité = "marocaine";
+                        else if (natLower.includes('danois')) nationalité = "danoise";
+                        else if (natLower.includes('russe')) nationalité = "russe";
+                        else if (natLower.includes('anglais')) nationalité = "anglaise";
+                        else if (natLower.includes('belge')) nationalité = "belge";
+                        else if (natLower.includes('canadien')) nationalité = "canadienne";
+                        else if (natLower.includes('suisse')) nationalité = "suisse";
+                        else if (natLower.includes('portugais')) nationalité = "portugaise";
+                        else if (natLower.includes('mexicain')) nationalité = "mexicaine";
+                        else if (natLower.includes('chinois')) nationalité = "chinoise";
+                        else if (natLower.includes('japonais')) nationalité = "japonaise";
+                        else if (natLower.includes('tunisien')) nationalité = "tunisienne";
+                        else if (natLower.includes('argentin')) nationalité = "argentine";
+                        else if (natLower.includes('colombien')) nationalité = "colombienne";
+                        else if (natLower.includes('sénégalais')) nationalité = "sénégalaise";
+                        else if (natLower.includes('camerounais')) nationalité = "camerounaise";
+                        else if (natLower.includes('ivoirien')) nationalité = "ivoirienne";
+                        else if (natLower.includes('malien')) nationalité = "malienne";
+                        else if (natLower.includes('libanais')) nationalité = "libanaise";
+                        else if (natLower.includes('syrien')) nationalité = "syrienne";
+                        else if (natLower.includes('grec')) nationalité = "grecque";
+                        else if (natLower.includes('turc')) nationalité = "turque";
+                        else if (natLower.includes('polonais')) nationalité = "polonaise";
+                        else if (natLower.includes('néerlandais')) nationalité = "néerlandaise";
+                        else if (natLower.includes('suédois')) nationalité = "suédoise";
+                        else if (natLower.includes('norvégien')) nationalité = "norvégienne";
+                        else if (natLower.includes('finlandais')) nationalité = "finlandaise";
+                        else if (natLower.includes('irlandais')) nationalité = "irlandaise";
+                        else if (natLower.includes('autrichien')) nationalité = "autrichienne";
+                        else if (natLower.includes('hongrois')) nationalité = "hongroise";
+                        else if (natLower.includes('roumain')) nationalité = "roumaine";
+                        else if (natLower.includes('tchèque')) nationalité = "tchèque";
+                        else if (natLower.includes('indien')) nationalité = "indienne";
+                        else if (natLower.includes('pakistanais')) nationalité = "pakistanaise";
+                        else if (natLower.includes('vietnamien')) nationalité = "vietnamienne";
+                        else if (natLower.includes('coréen')) nationalité = "coréenne";
+                        else if (natLower.includes('australien')) nationalité = "australienne";
+                        else if (natLower.includes('chilien')) nationalité = "chilienne";
+                        else if (natLower.includes('péruvien')) nationalité = "péruvienne";
+                        else if (natLower.includes('cubain')) nationalité = "cubaine";
+                        else nationalité = val;
+                    } else {
+                        if (natLower.includes('française')) nationalité = "français";
+                        else if (natLower.includes('italienne')) nationalité = "italien";
+                        else if (natLower.includes('espagnole')) nationalité = "espagnol";
+                        else if (natLower.includes('brésilienne')) nationalité = "brésilien";
+                        else if (natLower.includes('allemande')) nationalité = "allemand";
+                        else if (natLower.includes('américaine')) nationalité = "américain";
+                        else if (natLower.includes('algérienne')) nationalité = "algérien";
+                        else if (natLower.includes('marocaine')) nationalité = "marocain";
+                        else if (natLower.includes('danoise')) nationalité = "danois";
+                        else if (natLower.includes('russe')) nationalité = "russe";
+                        else if (natLower.includes('anglaise')) nationalité = "anglais";
+                        else if (natLower.includes('belge')) nationalité = "belge";
+                        else if (natLower.includes('canadienne')) nationalité = "canadien";
+                        else if (natLower.includes('suisse')) nationalité = "suisse";
+                        else if (natLower.includes('portugaise')) nationalité = "portugais";
+                        else if (natLower.includes('mexicaine')) nationalité = "mexicain";
+                        else if (natLower.includes('chinoise')) nationalité = "chinois";
+                        else if (natLower.includes('japonaise')) nationalité = "japonais";
+                        else if (natLower.includes('tunisienne')) nationalité = "tunisien";
+                        else if (natLower.includes('argentine')) nationalité = "argentin";
+                        else if (natLower.includes('colombienne')) nationalité = "colombien";
+                        else if (natLower.includes('sénégalaise')) nationalité = "sénégalais";
+                        else if (natLower.includes('camerounaise')) nationalité = "camerounais";
+                        else if (natLower.includes('ivoirienne')) nationalité = "ivoirien";
+                        else if (natLower.includes('malienne')) nationalité = "malien";
+                        else if (natLower.includes('libanaise')) nationalité = "libanais";
+                        else if (natLower.includes('syrienne')) nationalité = "syrien";
+                        else if (natLower.includes('grecque')) nationalité = "grec";
+                        else if (natLower.includes('turque')) nationalité = "turc";
+                        else if (natLower.includes('polonaise')) nationalité = "polonais";
+                        else if (natLower.includes('néerlandaise')) nationalité = "néerlandais";
+                        else if (natLower.includes('suédoise')) nationalité = "suédois";
+                        else if (natLower.includes('norvégienne')) nationalité = "norvégien";
+                        else if (natLower.includes('finlandaise')) nationalité = "finlandais";
+                        else if (natLower.includes('irlandaise')) nationalité = "irlandais";
+                        else if (natLower.includes('autrichienne')) nationalité = "autrichien";
+                        else if (natLower.includes('hongroise')) nationalité = "hongrois";
+                        else if (natLower.includes('roumaine')) nationalité = "roumain";
+                        else if (natLower.includes('tchèque')) nationalité = "tchèque";
+                        else if (natLower.includes('indienne')) nationalité = "indien";
+                        else if (natLower.includes('pakistanaise')) nationalité = "pakistanais";
+                        else if (natLower.includes('vietnamienne')) nationalité = "vietnamien";
+                        else if (natLower.includes('coréenne')) nationalité = "coréen";
+                        else if (natLower.includes('australienne')) nationalité = "australien";
+                        else if (natLower.includes('chilienne')) nationalité = "chilien";
+                        else if (natLower.includes('péruvienne')) nationalité = "péruvien";
+                        else if (natLower.includes('cubaine')) nationalité = "cubain";
+                        else nationalité = val;
+                    }
+                }
+            });
+        }
+
+        const descriptionAuto = `${profession} ${nationalité}`.trim();
+
+        li.innerHTML = `
+            ${imgUrl ? `<img src="${imgUrl}" alt="${article.title}" style="width: 56px; height: 56px; object-fit: cover; border-radius: 4px; flex-shrink: 0; border: 1px solid #edf2f7;">` : ''}
+            <div>
+                <a href="#${article.id}" style="color: var(--primary-color); font-weight: bold; text-decoration: none; font-size: 0.98rem; display: inline-block; margin-bottom: 0.15rem;">${article.title}</a>
+                <p style="font-size: 0.85rem; color: #666; margin: 0; line-height: 1.35;">${descriptionAuto}</p>
+            </div>
+        `;
+        recentListContainer.appendChild(li);
+    });
+updateArticlesCount();
+}
+
+initHomeContent();
+
+function loadAutomaticBirthdays() {
+    const today = new Date();
+    const currentDay = today.getDate();
+    const currentYear = today.getFullYear();
+
+    const months = [
+        "janvier", "février", "mars", "avril", "mai", "juin",
+        "juillet", "août", "septembre", "octobre", "novembre", "décembre"
+    ];
+    const currentMonthName = months[today.getMonth()];
+
+    const matchingArticles = articlesRepository.filter(art => {
+        if (!art.infobox || !art.infobox.details) return false;
+
+        const birthDetail = art.infobox.details.find(d => d.label.toLowerCase().includes('naissance'));
+        if (!birthDetail) return false;
+
+        const birthText = birthDetail.value.toLowerCase();
+        return birthText.includes(`${currentDay} ${currentMonthName}`) ||
+               birthText.includes(`${currentDay < 10 ? '0' + currentDay : currentDay} ${currentMonthName}`);
+    });
+
+    let rmqPersonality = matchingArticles.find(art =>
+        art.keywords && art.keywords.some(k => {
+            const kw = k.toLowerCase();
+            return kw.includes('gitan') || kw.includes('rom') || kw.includes('rmq');
+        })
+    );
+
+    let frenchPersonality = matchingArticles.find(art => {
+        if (art === rmqPersonality) return false;
+        return art.keywords && art.keywords.some(k => {
+            const kw = k.toLowerCase();
+            return kw.includes('français') || kw.includes('france');
+        });
+    });
+
+    if (matchingArticles.length > 0 && !rmqPersonality && !frenchPersonality) {
+        rmqPersonality = matchingArticles[0];
+    }
+
+    const widgets = document.querySelectorAll('aside .widget');
+    let birthdayWidgetList = null;
+
+    widgets.forEach(widget => {
+        const h2 = widget.querySelector('h2');
+        if (h2 && h2.textContent.includes('Anniversaires')) {
+            birthdayWidgetList = widget.querySelector('.ephemeris-list');
+        }
+    });
+
+    if (!birthdayWidgetList) return;
+
+    let htmlContent = '';
+
+    function extractYear(art) {
+        const birthDetail = art.infobox.details.find(d => d.label.toLowerCase().includes('naissance'));
+        if (!birthDetail) return null;
+        const match = birthDetail.value.match(/\d{4}/);
+        return match ? parseInt(match[0], 10) : null;
+    }
+
+    function renderBirthdayItem(person, badgeText, badgeColor) {
+        const birthYear = extractYear(person);
+        const yearString = birthYear ? birthYear : 'Année inconnue';
+
+        let anniversaryText = '';
+        if (birthYear) {
+            const yearsElapsed = currentYear - birthYear;
+            anniversaryText = ` <span style="font-size: 0.78rem; color: #718096;">(${yearsElapsed}e anniversaire)</span>`;
+        }
+
+        const autoDesc = getAutoDescription ? getAutoDescription(person) : '';
+        const imgUrl = person.image || (person.infobox && person.infobox.image) || '';
+
+        return `
+            <li class="ephemeris-item" style="display: flex; gap: 0.65rem; align-items: flex-start; justify-content: space-between;">
+                <div style="flex: 1; min-width: 0; text-align: left; font-size: 0.88rem;">
+                    <span class="badge" style="background-color: ${badgeColor};">${badgeText}</span><br>
+                    <span class="ephemeris-year" style="font-weight: bold;">${yearString}</span>${anniversaryText}<br>
+                    <a href="#${person.id}" style="color: var(--primary-color); font-weight: bold; text-decoration: none; display: inline-block; margin-top: 0.15rem;">${person.title}</a>, ${autoDesc}.
+                </div>
+                ${imgUrl ? `<img src="${imgUrl}" alt="${person.title}" style="width: 76px; height: 76px; object-fit: cover; border-radius: 4px; flex-shrink: 0; border: 1px solid #edf2f7; margin-top: 0.15rem;">` : ''}
+            </li>
+        `;
+    }
+
+    if (rmqPersonality) {
+        htmlContent += renderBirthdayItem(rmqPersonality, "Célébrité gitane", "#27ae60");
+    }
+
+    if (frenchPersonality) {
+        htmlContent += renderBirthdayItem(frenchPersonality, "Célébrité franco-gitane / française", "#2980b9");
+    }
+
+    if (!htmlContent) {
+        htmlContent = `<li class="ephemeris-item"><span style="font-size: 0.85rem; color: #666;">Aucun anniversaire répertorié dans la base pour ce jour.</span></li>`;
+    }
+
+    birthdayWidgetList.innerHTML = htmlContent;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    loadAutomaticBirthdays();
+});
+
+const homeHTML = mainSection.innerHTML;
+
+function displayFullArticle(article) {
+    sidebar.style.display = 'none';
+    container.style.gridTemplateColumns = '200px 1fr 270px';
+    container.style.maxWidth = '1360px';
+    container.style.gap = '1.8rem';
+    container.style.alignItems = 'start';
+
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = article.content;
+    const headings = tempDiv.querySelectorAll('h2, h3, h4');
+
+    let sommaireHTML = `<ul style="list-style: none; font-size: 0.88rem;">`;
+    sommaireHTML += `<li style="margin-bottom: 0.6rem;"><a href="#" style="color: black; font-weight: bold; text-decoration: none;">← Accueil</a></li>`;
+
+    headings.forEach((h, index) => {
+        if (!h.id) h.id = `section-${index}`;
+        sommaireHTML += `<li style="margin-bottom: 0.45rem; border-left: 2px solid #ddd; padding-left: 0.65rem;">
+            <a href="#${h.id}" data-target="${h.id}" onclick="document.getElementById('${h.id}').scrollIntoView({behavior: 'smooth'}); return false;" style="color: #666; text-decoration: none; transition: color 0.2s;">
+                ${h.textContent}
+            </a>
+        </li>`;
+    });
+    sommaireHTML += `</ul>`;
+
+    let typographyControlsHTML = `
+        <div style="margin-top: 1.1rem; background: var(--card-bg); border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+            <h4 style="font-size: 0.85rem; color: var(--primary-color); margin-bottom: 0.6rem; border-bottom: 1px solid #edf2f7; padding-bottom: 0.25rem;">Affichage</h4>
+            
+            <div style="margin-bottom: 0.6rem;">
+                <span style="display: block; font-size: 0.76rem; color: #718096; margin-bottom: 0.25rem; font-weight: bold;">Taille du texte</span>
+                <div style="display: flex; gap: 0.4rem;">
+                    <button onclick="adjustFontSize(-1)" style="flex: 1; padding: 0.25rem; background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 4px; cursor: pointer; font-weight: bold;">A-</button>
+                    <button onclick="adjustFontSize(1)" style="flex: 1; padding: 0.25rem; background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 4px; cursor: pointer; font-weight: bold;">A+</button>
+                </div>
+            </div>
+
+            <div>
+                <span style="display: block; font-size: 0.76rem; color: #718096; margin-bottom: 0.25rem; font-weight: bold;">Style de police</span>
+                <div style="display: flex; gap: 0.4rem;">
+                    <button onclick="setThemeFont('serif')" id="btn-serif" style="flex: 1; padding: 0.25rem; background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">Serif</button>
+                    <button onclick="setThemeFont('sans')" id="btn-sans" style="flex: 1; padding: 0.25rem; background: var(--secondary-color); color: white; border: 1px solid var(--secondary-color); border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">Sans</button>
+                </div>
+            </div>
+        </div>
+    `;
+
+    let imageHTML = '';
+    const imgUrl = article.image || (article.infobox && article.infobox.image);
+    const imgCredit = article.imageCredit || (article.infobox && article.infobox.imageCredit);
+
+    if (imgUrl) {
+        imageHTML = `<img src="${imgUrl}" alt="${article.title}" style="width: 100%; height: auto; object-fit: cover; border-radius: 4px; margin-bottom: ${imgCredit ? '0.25rem' : '0.8rem'}; display: block; border: 1px solid #edf2f7;">`;
+
+        if (imgCredit) {
+            imageHTML += `<div style="text-align: center; font-size: 0.58rem; color: #666; margin-bottom: 0.8rem;">${imgCredit}</div>`;
+        }
+    }
+
+    let infoboxHTML = '';
+    if (article.infobox) {
+        infoboxHTML = `
+            <div style="background: var(--card-bg); border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.85rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); position: sticky; top: 1.5rem;">
+                <h3 style="text-align: center; color: var(--primary-color); border-bottom: 2px solid #edf2f7; padding-bottom: 0.4rem; margin-bottom: 0.75rem; font-size: 1.08rem;">${article.infobox.title || article.title}</h3>
+                ${imageHTML}
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.8rem; line-height: 1.3;">
+                    <tbody>
+                        ${article.infobox.details.map(d => `
+                            <tr style="border-bottom: 1px solid #edf2f7;">
+                                <td style="padding: 0.35rem 0; font-weight: bold; color: #718096; width: 40%; vertical-align: top;">${d.label}</td>
+                                <td style="padding: 0.35rem 0; color: var(--text-color); width: 60%; vertical-align: top;">${d.value}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+
+    mainSection.style.display = 'contents';
+    mainSection.innerHTML = `
+        <nav aria-label="Sommaire de l'article" style="grid-column: 1;">
+            <div style="position: sticky; top: 1.5rem;">
+                ${sommaireHTML}
+                ${typographyControlsHTML}
+            </div>
+        </nav>
+        <div id="article-content-wrapper" style="grid-column: 2; background: var(--card-bg); padding: 1.8rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); min-width: 0; --article-font-size: 1.02rem; --text-font-family: 'Inter', sans-serif; --title-font-family: 'General Sans', sans-serif;">
+            <h1 style="color: var(--primary-color); font-size: 2rem; margin-bottom: 1.1rem; border-bottom: 3px solid var(--secondary-color); padding-bottom: 0.4rem; font-family: var(--title-font-family);">${article.title}</h1>
+            <div id="article-body-text" style="font-size: var(--article-font-size); color: #333; line-height: 1.55; text-align: justify; font-family: var(--text-font-family);">
+                ${tempDiv.innerHTML}
+            </div>
+        </div>
+        <div style="grid-column: 3;">${infoboxHTML}</div>
+    `;
+
+    updateArticleHeadingsFont();
+
+    const articleBodyText = document.getElementById('article-body-text');
+    if (articleBodyText && Array.isArray(article.keywords) && article.keywords.length > 0) {
+        const kwContainer = document.createElement('div');
+        kwContainer.style.cssText = 'margin-top: 1.5rem; padding-top: 0.9rem; border-top: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;';
+        kwContainer.innerHTML = `
+            <strong style="font-size: 0.85rem; color: var(--primary-color); margin-right: 0.25rem;">Balises :</strong>
+            ${article.keywords.map(kw => {
+                const cleanKw = String(kw).toLowerCase().trim();
+                return `<a href="#categorie/${encodeURIComponent(cleanKw)}" style="background: #edf7f5; color: var(--secondary-color); padding: 0.2rem 0.55rem; border-radius: 4px; text-decoration: none; font-size: 0.8rem; font-weight: 600;">#${cleanKw}</a>`;
+            }).join('')}
+        `;
+        articleBodyText.appendChild(kwContainer);
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    setTimeout(() => {
+        const observerOptions = {
+            root: null,
+            rootMargin: '-45% 0px -45% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const activeId = entry.target.id;
+                    document.querySelectorAll('nav[aria-label="Sommaire de l\'article"] a[data-target]').forEach(link => {
+                        link.style.color = '#666';
+                        link.style.fontWeight = 'normal';
+                    });
+                    const activeLink = document.querySelector(`nav[aria-label="Sommaire de l\'article"] a[data-target="${activeId}"]`);
+                    if (activeLink) {
+                        activeLink.style.color = 'var(--secondary-color)';
+                        activeLink.style.fontWeight = 'bold';
+                    }
+                }
+            });
+        }, observerOptions);
+
+        const articleContainer = document.getElementById('article-content-wrapper');
+        if (articleContainer) {
+            articleContainer.querySelectorAll('h2, h3, h4').forEach((h) => {
+                if (h.id) observer.observe(h);
+            });
+        }
+    }, 100);
+}
+
+let currentFontSize = 1.02;
+
+function adjustFontSize(direction) {
+    currentFontSize += direction * 0.08;
+    if (currentFontSize < 0.8) currentFontSize = 0.8;
+    if (currentFontSize > 1.7) currentFontSize = 1.7;
+
+    const wrapper = document.getElementById('article-content-wrapper');
+    if (wrapper) {
+        wrapper.style.setProperty('--article-font-size', currentFontSize + 'rem');
     }
 }
 
-// Affichage de la fiche
-function ouvrir(p) {
+function setThemeFont(type) {
+    const wrapper = document.getElementById('article-content-wrapper');
+    const btnSerif = document.getElementById('btn-serif');
+    const btnSans = document.getElementById('btn-sans');
+    if (!wrapper) return;
 
-    document.getElementById("search-box").style.display = "none";
-    document.getElementById("detail").style.display = "block";
+    if (type === 'serif') {
+        wrapper.style.setProperty('--text-font-family', "'Sentient', serif");
+        wrapper.style.setProperty('--title-font-family', "'Sentient', serif");
 
-    document.title = p.prefixe + " - Morphologie Fendani";
+        btnSerif.style.background = 'var(--secondary-color)';
+        btnSerif.style.color = 'white';
+        btnSerif.style.borderColor = 'var(--secondary-color)';
+        btnSerif.style.fontWeight = 'bold';
 
-    document.getElementById("detail-content").innerHTML = `
+        btnSans.style.background = '#edf2f7';
+        btnSans.style.color = '#333';
+        btnSans.style.borderColor = '#cbd5e0';
+        btnSans.style.fontWeight = 'normal';
+    } else {
+        wrapper.style.setProperty('--text-font-family', "'General Sans', sans-serif");
+        wrapper.style.setProperty('--title-font-family', "'General Sans', sans-serif");
 
-        <div class="detail-name">
-            ${afficherTexte(p.prefixe)}
-        </div>
+        btnSans.style.background = 'var(--secondary-color)';
+        btnSans.style.color = 'white';
+        btnSans.style.borderColor = 'var(--secondary-color)';
+        btnSans.style.fontWeight = 'bold';
 
-        ${p.traduction?.trim() ? `
-            <div style="
-                font-family: 'Newsreader', serif;
-                font-size: 22px;
-                color: var(--accent);
-                font-weight: 600;
-                margin-top: 4px;
-                margin-bottom: 20px;
-            ">
-                ${afficherTexte(p.traduction)}
-            </div>
-        ` : ""}
-
-        ${p.origine?.trim() ? `
-            <div class="detail-section">
-                <span class="detail-title">Biographie</span>
-                ${afficherTexte(p.origine)}
-            </div>
-        ` : ""}
-
-        ${p.signification?.trim() ? `
-            <div class="detail-section">
-                <span class="detail-title">Signification</span>
-                ${afficherTexte(p.signification)}
-            </div>
-        ` : ""}
-
-        ${p.fonction?.trim() ? `
-            <div class="detail-section">
-                <span class="detail-title">Fonction morphologique</span>
-                ${afficherTexte(p.fonction)}
-            </div>
-        ` : ""}
-
-        ${p.exemples?.length ? `
-            <div class="detail-section example">
-                <span class="detail-title">Exemples de formation</span>
-
-                ${p.exemples.map(e => `
-                    <div style="margin-bottom:18px">
-
-                        ${e.mot?.trim() ? `
-                            <div class="example-word">
-                                ${afficherTexte(e.mot)}
-                            </div>
-                        ` : ""}
-
-                        ${e.decomposition?.trim() ? `
-                            <div style="font-size:14px;color:var(--text-light);">
-                                ${afficherTexte(e.decomposition)}
-                            </div>
-                        ` : ""}
-
-                        ${e.traduction?.trim() ? `
-                            <div class="example-translation">
-                                ➔ ${afficherTexte(e.traduction)}
-                            </div>
-                        ` : ""}
-
-                    </div>
-                `).join("")}
-            </div>
-        ` : ""}
-
-        ${p.remarques?.trim() ? `
-            <div class="detail-section">
-                <span class="detail-title">Remarques</span>
-                ${afficherTexte(p.remarques)}
-            </div>
-        ` : ""}
-
-    `;
-
-    window.scrollTo({top:0, behavior:"smooth"});
+        btnSerif.style.background = '#edf2f7';
+        btnSerif.style.color = '#333';
+        btnSerif.style.borderColor = '#cbd5e0';
+        btnSerif.style.fontWeight = 'normal';
+    }
+    updateArticleHeadingsFont();
 }
 
-// Retour à la recherche
-function retour() {
-    window.location.hash = "";
-    document.getElementById("search").value = "";
+function updateArticleHeadingsFont() {
+    const wrapper = document.getElementById('article-content-wrapper');
+    if (!wrapper) return;
+    const titleFont = wrapper.style.getPropertyValue('--title-font-family');
+    wrapper.querySelectorAll('h2, h3, h4').forEach(h => {
+        h.style.fontFamily = titleFont;
+    });
 }
 
-// Navigation avec les boutons précédent/suivant
-window.addEventListener("hashchange", gererNavigation);
+function restoreHomeLayout() {
+    mainSection.style.display = 'block';
+    container.style.maxWidth = '1200px';
+    container.style.gap = '1.5rem';
+    container.style.alignItems = '';
+    container.style.gridTemplateColumns = window.innerWidth >= 768 ? '2fr 1fr' : '1fr';
+    sidebar.style.display = 'flex';
+    mainSection.innerHTML = homeHTML;
+}
 
-// Initialisation
-document.addEventListener("DOMContentLoaded", () => {
+function restoreHomeLayout() {
+    mainSection.style.display = 'block';
+    container.style.maxWidth = '1200px';
+    container.style.gap = '1.5rem';
+    container.style.alignItems = '';
+    container.style.gridTemplateColumns = window.innerWidth >= 768 ? '2fr 1fr' : '1fr';
+    sidebar.style.display = 'flex';
+    mainSection.innerHTML = homeHTML;
+    updateArticlesCount();
+}
 
-    if (typeof prefixes === "undefined") {
-        document.getElementById("detail-content").textContent =
-            "Erreur : impossible de charger prefixes.js.";
+function checkRoute() {
+    const hash = window.location.hash.replace(/^#/, '');
+
+    if (!hash) {
+        restoreHomeLayout();
         return;
     }
 
-    gererNavigation();
+    if (hash === 'categories') {
+        displayCategoriesIndex();
+        return;
+    }
 
+    if (hash.startsWith('discipline/')) {
+        const discId = hash.slice('discipline/'.length);
+        displayDisciplinePage(discId);
+        return;
+    }
+
+    if (hash.startsWith('categorie/')) {
+        const kw = hash.slice('categorie/'.length);
+        displayCategoryPage(kw);
+        return;
+    }
+
+    const targetArticle = articlesRepository.find(art => art.id === hash);
+
+    if (targetArticle) {
+        displayFullArticle(targetArticle);
+    } else {
+        sidebar.style.display = 'none';
+        container.style.gridTemplateColumns = '1fr';
+        mainSection.innerHTML = `
+            <div style="background: var(--card-bg); padding: 2rem; border-radius: 8px; text-align: center; max-width: 560px; margin: 0 auto;">
+                <h2>Article introuvable</h2>
+                <a href="#" style="color: var(--secondary-color); font-weight: bold; text-decoration: none;">← Retour à l'accueil</a>
+            </div>
+        `;
+    }
+}
+
+window.addEventListener('hashchange', checkRoute);
+window.addEventListener('DOMContentLoaded', checkRoute);
+window.addEventListener('resize', function() {
+    if (!window.location.hash) {
+        container.style.gridTemplateColumns = window.innerWidth >= 768 ? '2fr 1fr' : '1fr';
+    }
 });
 
-</script>
+function formatPersonName(phrase) {
+    if (!phrase) return "";
+    const particles = ["de", "du", "des", "la", "le", "les", "van", "von", "da", "das", "do", "dos", "del"];
 
+    return phrase
+        .trim()
+        .split(/\s+/)
+        .map((part, index) => {
+            const lower = part.toLowerCase();
+            if (index > 0 && particles.includes(lower)) {
+                return lower;
+            }
+            return lower.charAt(0).toUpperCase() + lower.slice(1);
+        })
+        .join(" ");
+}
+
+function getAutoDescription(article) {
+    if (article.subtitle) {
+        return article.subtitle;
+    }
+
+    const kwRaw = Array.isArray(article.keywords)
+        ? article.keywords.map(k => String(k).trim())
+        : [];
+
+    if (kwRaw.length >= 4 && kwRaw[0].toLowerCase() === "oeuvre") {
+        const typeOeuvre = kwRaw[1].toLowerCase();
+        const prenom = formatPersonName(kwRaw[2]);
+        const nom = formatPersonName(kwRaw[3]);
+
+        return `oeuvre ${typeOeuvre} de ${prenom} ${nom}`.trim();
+    }
+
+    let profession = "Personnalité";
+    let nationalité = "";
+    let genre = "homme";
+
+    if (article.keywords && Array.isArray(article.keywords)) {
+        if (article.keywords.some(k => k.toLowerCase() === 'femme')) {
+            genre = "femme";
+        }
+    }
+
+    if (article.infobox && article.infobox.details) {
+        article.infobox.details.forEach(detail => {
+            const label = detail.label.toLowerCase();
+            const val = detail.value;
+
+            if ((label.includes('profession') || label.includes('activité') || label.includes('occupation')) && profession === "Personnalité") {
+                const firstPart = val.split(/,|\b<br\s*\/?>\b/i)[0];
+                profession = firstPart.trim();
+            }
+
+            if (label.includes('nationalité') || label.includes('pays d\'origine')) {
+                const natLower = val.toLowerCase();
+                if (genre === "femme") {
+                    if (natLower.includes('français')) nationalité = "française";
+                    else if (natLower.includes('italien')) nationalité = "italienne";
+                    else if (natLower.includes('espagnol')) nationalité = "espagnole";
+                    else if (natLower.includes('brésilien')) nationalité = "brésilienne";
+                    else if (natLower.includes('allemand')) nationalité = "allemande";
+                    else if (natLower.includes('américain')) nationalité = "américaine";
+                    else if (natLower.includes('algérien')) nationalité = "algérienne";
+                    else if (natLower.includes('marocain')) nationalité = "marocaine";
+                    else if (natLower.includes('danois')) nationalité = "danoise";
+                    else if (natLower.includes('russe')) nationalité = "russe";
+                    else if (natLower.includes('anglais')) nationalité = "anglaise";
+                    else if (natLower.includes('belge')) nationalité = "belge";
+                    else if (natLower.includes('canadien')) nationalité = "canadienne";
+                    else if (natLower.includes('suisse')) nationalité = "suisse";
+                    else if (natLower.includes('portugais')) nationalité = "portugaise";
+                    else if (natLower.includes('mexicain')) nationalité = "mexicaine";
+                    else if (natLower.includes('chinois')) nationalité = "chinoise";
+                    else if (natLower.includes('japonais')) nationalité = "japonaise";
+                    else if (natLower.includes('tunisien')) nationalité = "tunisienne";
+                    else if (natLower.includes('argentin')) nationalité = "argentine";
+                    else if (natLower.includes('colombien')) nationalité = "colombienne";
+                    else if (natLower.includes('sénégalais')) nationalité = "sénégalaise";
+                    else if (natLower.includes('camerounais')) nationalité = "camerounaise";
+                    else if (natLower.includes('ivoirien')) nationalité = "ivoirienne";
+                    else if (natLower.includes('malien')) nationalité = "malienne";
+                    else if (natLower.includes('libanais')) nationalité = "libanaise";
+                    else if (natLower.includes('syrien')) nationalité = "syrienne";
+                    else if (natLower.includes('grec')) nationalité = "grecque";
+                    else if (natLower.includes('turc')) nationalité = "turque";
+                    else if (natLower.includes('polonais')) nationalité = "polonaise";
+                    else if (natLower.includes('néerlandais')) nationalité = "néerlandaise";
+                    else if (natLower.includes('suédois')) nationalité = "suédoise";
+                    else if (natLower.includes('norvégien')) nationalité = "norvégienne";
+                    else if (natLower.includes('finlandais')) nationalité = "finlandaise";
+                    else if (natLower.includes('irlandais')) nationalité = "irlandaise";
+                    else if (natLower.includes('autrichien')) nationalité = "autrichienne";
+                    else if (natLower.includes('hongrois')) nationalité = "hongroise";
+                    else if (natLower.includes('roumain')) nationalité = "roumaine";
+                    else if (natLower.includes('tchèque')) nationalité = "tchèque";
+                    else if (natLower.includes('indien')) nationalité = "indienne";
+                    else if (natLower.includes('pakistanais')) nationalité = "pakistanaise";
+                    else if (natLower.includes('vietnamien')) nationalité = "vietnamienne";
+                    else if (natLower.includes('coréen')) nationalité = "coréenne";
+                    else if (natLower.includes('australien')) nationalité = "australienne";
+                    else if (natLower.includes('chilien')) nationalité = "chilienne";
+                    else if (natLower.includes('péruvien')) nationalité = "péruvienne";
+                    else if (natLower.includes('cubain')) nationalité = "cubaine";
+                    else nationalité = val;
+                } else {
+                    if (natLower.includes('française')) nationalité = "français";
+                    else if (natLower.includes('italienne')) nationalité = "italien";
+                    else if (natLower.includes('espagnole')) nationalité = "espagnol";
+                    else if (natLower.includes('brésilienne')) nationalité = "brésilien";
+                    else if (natLower.includes('allemande')) nationalité = "allemand";
+                    else if (natLower.includes('américaine')) nationalité = "américain";
+                    else if (natLower.includes('algérienne')) nationalité = "algérien";
+                    else if (natLower.includes('marocaine')) nationalité = "marocain";
+                    else if (natLower.includes('danoise')) nationalité = "danois";
+                    else if (natLower.includes('russe')) nationalité = "russe";
+                    else if (natLower.includes('anglaise')) nationalité = "anglais";
+                    else if (natLower.includes('belge')) nationalité = "belge";
+                    else if (natLower.includes('canadienne')) nationalité = "canadien";
+                    else if (natLower.includes('suisse')) nationalité = "suisse";
+                    else if (natLower.includes('portugaise')) nationalité = "portugais";
+                    else if (natLower.includes('mexicaine')) nationalité = "mexicain";
+                    else if (natLower.includes('chinoise')) nationalité = "chinois";
+                    else if (natLower.includes('japonaise')) nationalité = "japonais";
+                    else if (natLower.includes('tunisienne')) nationalité = "tunisien";
+                    else if (natLower.includes('argentine')) nationalité = "argentin";
+                    else if (natLower.includes('colombienne')) nationalité = "colombien";
+                    else if (natLower.includes('sénégalaise')) nationalité = "sénégalais";
+                    else if (natLower.includes('camerounaise')) nationalité = "camerounais";
+                    else if (natLower.includes('ivoirienne')) nationalité = "ivoirien";
+                    else if (natLower.includes('malienne')) nationalité = "malien";
+                    else if (natLower.includes('libanaise')) nationalité = "libanais";
+                    else if (natLower.includes('syrienne')) nationalité = "syrien";
+                    else if (natLower.includes('grecque')) nationalité = "grec";
+                    else if (natLower.includes('turque')) nationalité = "turc";
+                    else if (natLower.includes('polonaise')) nationalité = "polonais";
+                    else if (natLower.includes('néerlandaise')) nationalité = "néerlandais";
+                    else if (natLower.includes('suédoise')) nationalité = "suédois";
+                    else if (natLower.includes('norvégienne')) nationalité = "norvégien";
+                    else if (natLower.includes('finlandaise')) nationalité = "finlandais";
+                    else if (natLower.includes('irlandaise')) nationalité = "irlandais";
+                    else if (natLower.includes('autrichienne')) nationalité = "autrichien";
+                    else if (natLower.includes('hongroise')) nationalité = "hongrois";
+                    else if (natLower.includes('roumaine')) nationalité = "roumain";
+                    else if (natLower.includes('tchèque')) nationalité = "tchèque";
+                    else if (natLower.includes('indienne')) nationalité = "indien";
+                    else if (natLower.includes('pakistanaise')) nationalité = "pakistanais";
+                    else if (natLower.includes('vietnamienne')) nationalité = "vietnamien";
+                    else if (natLower.includes('coréenne')) nationalité = "coréen";
+                    else if (natLower.includes('australienne')) nationalité = "australien";
+                    else if (natLower.includes('chilienne')) nationalité = "chilien";
+                    else if (natLower.includes('péruvienne')) nationalité = "péruvien";
+                    else if (natLower.includes('cubaine')) nationalité = "cubain";
+                    else nationalité = val;
+                }
+            }
+        });
+    }
+
+    return `${profession} ${nationalité}`.trim();
+}
+
+const excludedCategoryKeywords = [];
+
+function getAllCategories() {
+    const counts = new Map();
+    if (!Array.isArray(articlesRepository)) return [];
+
+    articlesRepository.forEach(article => {
+        if (!Array.isArray(article.keywords)) return;
+        const uniqueKw = [...new Set(
+            article.keywords
+                .map(k => String(k).toLowerCase().trim())
+                .filter(k => k && !excludedCategoryKeywords.includes(k))
+        )];
+
+        uniqueKw.forEach(kw => {
+            counts.set(kw, (counts.get(kw) || 0) + 1);
+        });
+    });
+
+    return Array.from(counts.entries())
+        .map(([keyword, count]) => ({ keyword, count }))
+        .sort((a, b) => b.count - a.count || a.keyword.localeCompare(b.keyword, 'fr'));
+}
+
+function getArticlesByKeyword(keyword) {
+    const target = decodeURIComponent(keyword).toLowerCase().trim();
+    if (!Array.isArray(articlesRepository)) return [];
+
+    return articlesRepository.filter(article =>
+        Array.isArray(article.keywords) &&
+        article.keywords.some(k => String(k).toLowerCase().trim() === target)
+    );
+}
+
+const disciplinesConfig = [
+    {
+        id: "histoire",
+        title: "Histoire",
+        image: "histoire.jpg",
+        description: "Étude des faits, mouvements sociaux, traditions et figures marquantes du passé.",
+        keywords: ["histoire", "gitan", "gitans", "français", "condorisme"]
+    },
+    {
+        id: "musique",
+        title: "Musique",
+        image: "music.jpg",
+        description: "Pratique instrumentale, composition, création artistique et patrimoine musical.",
+        keywords: ["musique", "piano", "pianiste"]
+    },
+    {
+        id: "mathematiques",
+        title: "Mathématiques",
+        image: "math.jpg",
+        description: "Analyse, algèbre, modélisation et recherche mathématique fondamentale.",
+        keywords: ["mathématiques", "mathématicienne", "scientifique"]
+    },
+    {
+        id: "physique-chimie",
+        ids: ["physique", "chimie"],
+        title: "Physique & Chimie",
+        image: "physique.jpg",
+        description: "Lois de la matière, de l'énergie, du mouvement, des réactions et des phénomènes naturels.",
+        keywords: ["physique", "chimie"]
+    },
+    {
+        id: "litterature",
+        title: "Littérature & Poésie",
+        image: "litterature.jpg",
+        description: "Écriture poétique, théâtre, récits et engagement littéraire.",
+        keywords: ["littérature", "poète", "poétesse", "poetisa"]
+    },
+    {
+        id: "sport",
+        title: "Sport",
+        image: "sport.jpg",
+        description: "Disciplines sportives, compétitions, médailles et parcours athlétiques.",
+        keywords: ["sport", "judo", "judoka", "or", "médaille", "natation", "boxe", "football"],
+        subcategories: [
+            {
+                id: "natation",
+                title: "Natation",
+                keywords: ["natation", "nageur", "nageuse"]
+            },
+            {
+                id: "judo",
+                title: "Judo",
+                keywords: ["judo", "judoka"]
+            },
+            {
+                id: "boxe",
+                title: "Boxe",
+                keywords: ["boxe", "boxeur", "boxeuse"]
+            },
+            {
+                id: "football",
+                title: "Football",
+                keywords: ["football", "footballeur", "footballeuse"]
+            }
+        ]
+    }
+];
+
+function renderCategoryTag(kw, count) {
+    return `
+        <a href="#categorie/${encodeURIComponent(kw)}"
+           style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.7rem; background: var(--bg-color); border: 1px solid #cbd5e0; border-radius: 999px; color: var(--primary-color); text-decoration: none; font-weight: 600; font-size: 0.82rem;">
+            <span>#${kw}</span>
+            <span style="background: var(--secondary-color); color: white; font-size: 0.7rem; padding: 0.06rem 0.4rem; border-radius: 999px;">${count}</span>
+        </a>
+    `;
+}
+
+function getArticlesByDiscipline(disciplineId, subId = null) {
+    const disc = disciplinesConfig.find(d => d.id === disciplineId);
+    if (!disc || !Array.isArray(articlesRepository)) return [];
+
+    let targetKeywords = [];
+
+    if (subId && Array.isArray(disc.subcategories)) {
+        const sub = disc.subcategories.find(s => s.id === subId);
+        targetKeywords = sub ? sub.keywords.map(k => String(k).toLowerCase().trim()) : [];
+    } else {
+        const mainKw = Array.isArray(disc.keywords) ? disc.keywords : [];
+        const subKw = Array.isArray(disc.subcategories)
+            ? disc.subcategories.flatMap(s => s.keywords || [])
+            : [];
+        targetKeywords = [...mainKw, ...subKw].map(k => String(k).toLowerCase().trim());
+    }
+
+    return articlesRepository.filter(article =>
+        Array.isArray(article.keywords) &&
+        article.keywords.some(k => targetKeywords.includes(String(k).toLowerCase().trim()))
+    );
+}
+
+function displayCategoriesIndex() {
+    sidebar.style.display = 'none';
+    container.style.gridTemplateColumns = '1fr';
+    container.style.maxWidth = '1120px';
+
+    const disciplineCardsHTML = disciplinesConfig.map(disc => {
+        const totalPortraits = getArticlesByDiscipline(disc.id).length;
+
+        return `
+            <a href="#discipline/${encodeURIComponent(disc.id)}"
+               style="text-decoration: none; color: inherit; background: var(--bg-color); border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; gap: 0.7rem; transition: transform 0.2s, box-shadow 0.2s;"
+               onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.06)';"
+               onmouseout="this.style.transform=''; this.style.boxShadow='';">
+                <div style="width: 100%; height: 120px; background: #e2e8f0; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px dashed #94a3b8;">
+                    <img src="${disc.image}"
+                         alt="Illustration ${disc.title}"
+                         style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span style="display: none; font-size: 0.8rem; color: #475569; font-weight: 600; padding: 0.4rem; text-align: center;">
+                        Cadre image : ${disc.image}
+                    </span>
+                </div>
+                <div>
+                    <h3 style="color: var(--primary-color); font-size: 1.1rem; margin-bottom: 0.25rem;">${disc.title}</h3>
+                    <p style="font-size: 0.84rem; color: #555; line-height: 1.4; margin: 0;">${disc.description}</p>
+                </div>
+                <div style="margin-top: auto; padding-top: 0.35rem; font-size: 0.8rem; font-weight: 600; color: var(--secondary-color);">
+                    ${totalPortraits} portrait${totalPortraits > 1 ? 's' : ''} →
+                </div>
+            </a>
+        `;
+    }).join('');
+
+    mainSection.innerHTML = `
+        <div style="background: var(--card-bg); padding: 1.8rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+            <div style="margin-bottom: 1.1rem;">
+                <a href="#" style="color: var(--secondary-color); font-weight: bold; text-decoration: none; font-size: 0.9rem;">← Retour à l'accueil</a>
+            </div>
+            <h2 style="font-size: 1.55rem; margin-bottom: 0.3rem;">Catégories par discipline</h2>
+            <p style="color: #666; margin-bottom: 1.3rem; font-size: 0.9rem;">
+                Cliquez sur une discipline pour afficher tous les portraits associés.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.15rem;">
+                ${disciplineCardsHTML}
+            </div>
+        </div>
+    `;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderPortraitList(matches, emptyMessage) {
+    if (!matches || matches.length === 0) {
+        return `<p style="margin-top: 1.1rem; color: #666; font-size: 0.9rem;">${emptyMessage}</p>`;
+    }
+
+    return `
+        <ul style="list-style: none; padding: 0; margin-top: 1.1rem;">
+            ${matches.map(article => {
+                const imgUrl = article.image || (article.infobox && article.infobox.image) || '';
+                const desc = typeof getAutoDescription === 'function' ? getAutoDescription(article) : '';
+                return `
+                    <li style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px dashed #eee; display: flex; gap: 0.8rem; align-items: flex-start;">
+                        ${imgUrl ? `<img src="${imgUrl}" alt="${article.title}" style="width: 68px; height: 68px; object-fit: cover; border-radius: 4px; flex-shrink: 0; border: 1px solid #edf2f7;">` : ''}
+                        <div>
+                            <a href="#${article.id}" style="color: var(--primary-color); font-weight: bold; text-decoration: none; font-size: 1rem;">${article.title}</a>
+                            ${desc ? `<p style="font-size: 0.85rem; color: #666; margin-top: 0.2rem;">${desc}</p>` : ''}
+                        </div>
+                    </li>
+                `;
+            }).join('')}
+        </ul>
+    `;
+}
+
+function selectDisciplineSubcategory(disciplineId, subId) {
+    const disc = disciplinesConfig.find(d => d.id === disciplineId);
+    if (!disc || !Array.isArray(disc.subcategories)) return;
+
+    const matches = getArticlesByDiscipline(disciplineId, subId || null);
+    const subObj = subId ? disc.subcategories.find(s => s.id === subId) : null;
+
+    const countEl = document.getElementById('discipline-results-count');
+    const listContainerEl = document.getElementById('discipline-results-list');
+
+    if (countEl) {
+        const label = subObj ? ` — ${subObj.title}` : ' — Toutes les sous-catégories';
+        countEl.textContent = `${matches.length} portrait${matches.length > 1 ? 's' : ''} trouvé${matches.length > 1 ? 's' : ''}${label}`;
+    }
+
+    if (listContainerEl) {
+        const msg = subObj
+            ? `Aucun portrait répertorié dans la sous-catégorie « ${subObj.title} » pour le moment.`
+            : 'Aucun portrait répertorié dans cette catégorie pour le moment.';
+        listContainerEl.innerHTML = renderPortraitList(matches, msg);
+    }
+
+    document.querySelectorAll('.subcat-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.subId === (subId || '');
+        btn.style.background = isActive ? 'var(--secondary-color)' : 'var(--bg-color)';
+        btn.style.color = isActive ? 'white' : 'var(--primary-color)';
+        btn.style.borderColor = isActive ? 'var(--secondary-color)' : '#cbd5e0';
+    });
+}
+
+function displayDisciplinePage(rawDisciplineId) {
+    const disciplineId = decodeURIComponent(rawDisciplineId).trim();
+    const disc = disciplinesConfig.find(d => d.id === disciplineId);
+    const allMatches = getArticlesByDiscipline(disciplineId, null);
+
+    sidebar.style.display = 'none';
+    container.style.gridTemplateColumns = '1fr';
+    container.style.maxWidth = '960px';
+
+    const titleText = disc ? disc.title : disciplineId;
+    const descText = disc ? disc.description : '';
+    const hasSubcategories = disc && Array.isArray(disc.subcategories) && disc.subcategories.length > 0;
+
+    const subcatBarHTML = hasSubcategories
+        ? `
+            <div style="margin-top: 1rem; padding: 0.8rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
+                <div style="font-size: 0.82rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem;">
+                    Sous-catégories :
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+                    <button type="button"
+                            class="subcat-filter-btn"
+                            data-sub-id=""
+                            onclick="selectDisciplineSubcategory('${disciplineId}', '')"
+                            style="padding: 0.32rem 0.7rem; border-radius: 999px; border: 1px solid var(--secondary-color); background: var(--secondary-color); color: white; font-weight: 600; font-size: 0.8rem; cursor: pointer;">
+                        Tout (${allMatches.length})
+                    </button>
+                    ${disc.subcategories.map(sub => {
+                        const subCount = getArticlesByDiscipline(disciplineId, sub.id).length;
+                        return `
+                            <button type="button"
+                                    class="subcat-filter-btn"
+                                    data-sub-id="${sub.id}"
+                                    onclick="selectDisciplineSubcategory('${disciplineId}', '${sub.id}')"
+                                    style="padding: 0.32rem 0.7rem; border-radius: 999px; border: 1px solid #cbd5e0; background: var(--bg-color); color: var(--primary-color); font-weight: 600; font-size: 0.8rem; cursor: pointer;">
+                                ${sub.title} (${subCount})
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            </div>
+        `
+        : '';
+
+    mainSection.innerHTML = `
+        <div style="background: var(--card-bg); padding: 1.8rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+            <div style="display: flex; gap: 1.2rem; margin-bottom: 1.1rem; flex-wrap: wrap; font-size: 0.9rem;">
+                <a href="#categories" style="color: var(--secondary-color); font-weight: bold; text-decoration: none;">← Toutes les catégories</a>
+                <a href="#" style="color: #666; font-weight: bold; text-decoration: none;">Accueil</a>
+            </div>
+            <h2 style="font-size: 1.5rem; margin-bottom: 0.2rem;">${titleText}</h2>
+            ${descText ? `<p style="color: #555; font-size: 0.88rem; margin-bottom: 0.3rem;">${descText}</p>` : ''}
+            <p id="discipline-results-count" style="color: #666; font-size: 0.84rem;">
+                ${allMatches.length} portrait${allMatches.length > 1 ? 's' : ''} trouvé${allMatches.length > 1 ? 's' : ''}
+            </p>
+            ${subcatBarHTML}
+            <div id="discipline-results-list">
+                ${renderPortraitList(allMatches, 'Aucun portrait répertorié dans cette catégorie pour le moment.')}
+            </div>
+        </div>
+    `;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function displayCategoryPage(rawKeyword) {
+    const keyword = decodeURIComponent(rawKeyword).trim();
+    const matches = getArticlesByKeyword(keyword);
+
+    sidebar.style.display = 'none';
+    container.style.gridTemplateColumns = '1fr';
+    container.style.maxWidth = '960px';
+
+    const cardsHTML = matches.length > 0
+        ? `<ul style="list-style: none; padding: 0; margin-top: 1.1rem;">
+            ${matches.map(article => {
+                const imgUrl = article.image || (article.infobox && article.infobox.image) || '';
+                const desc = typeof getAutoDescription === 'function' ? getAutoDescription(article) : '';
+                return `
+                    <li style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px dashed #eee; display: flex; gap: 0.8rem; align-items: flex-start;">
+                        ${imgUrl ? `<img src="${imgUrl}" alt="${article.title}" style="width: 68px; height: 68px; object-fit: cover; border-radius: 4px; flex-shrink: 0; border: 1px solid #edf2f7;">` : ''}
+                        <div>
+                            <a href="#${article.id}" style="color: var(--primary-color); font-weight: bold; text-decoration: none; font-size: 1rem;">${article.title}</a>
+                            ${desc ? `<p style="font-size: 0.85rem; color: #666; margin-top: 0.2rem;">${desc}</p>` : ''}
+                        </div>
+                    </li>
+                `;
+            }).join('')}
+        </ul>`
+        : `<p style="margin-top: 1.1rem; color: #666; font-size: 0.9rem;">Aucun portrait trouvé pour le mot-clé « ${keyword} ».</p>`;
+
+    mainSection.innerHTML = `
+        <div style="background: var(--card-bg); padding: 1.8rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+            <div style="display: flex; gap: 1.2rem; margin-bottom: 1.1rem; flex-wrap: wrap; font-size: 0.9rem;">
+                <a href="#categories" style="color: var(--secondary-color); font-weight: bold; text-decoration: none;">← Toutes les catégories</a>
+                <a href="#" style="color: #666; font-weight: bold; text-decoration: none;">Accueil</a>
+            </div>
+            <h2 style="font-size: 1.5rem; margin-bottom: 0.2rem;">Mot-clé : ${keyword}</h2>
+            <p style="color: #666; font-size: 0.88rem;">${matches.length} portrait${matches.length > 1 ? 's' : ''} trouvé${matches.length > 1 ? 's' : ''}</p>
+            ${cardsHTML}
+        </div>
+    `;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+let discoAnimationId = null;
+
+function scrollDiscography(direction) {
+    const strip = document.getElementById('disco-strip');
+    if (!strip) return;
+
+    if (discoAnimationId) {
+        cancelAnimationFrame(discoAnimationId);
+    }
+
+    const step = 180 * direction;
+    const maxScroll = Math.max(0, strip.scrollWidth - strip.clientWidth);
+    const start = strip.scrollLeft;
+    const target = Math.min(maxScroll, Math.max(0, start + step));
+    const distance = target - start;
+
+    if (Math.abs(distance) < 1) {
+        updateDiscoArrows();
+        return;
+    }
+
+    const duration = 320;
+    const startTime = performance.now();
+
+    function animate(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        strip.scrollLeft = start + distance * eased;
+
+        if (progress < 1) {
+            discoAnimationId = requestAnimationFrame(animate);
+        } else {
+            discoAnimationId = null;
+            updateDiscoArrows();
+        }
+    }
+
+    discoAnimationId = requestAnimationFrame(animate);
+}
+
+function updateDiscoArrows() {
+    const strip = document.getElementById('disco-strip');
+    const prevBtn = document.getElementById('disco-prev');
+    const nextBtn = document.getElementById('disco-next');
+    if (!strip || !prevBtn || !nextBtn) return;
+
+    prevBtn.disabled = strip.scrollLeft <= 2;
+    nextBtn.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
+}
+
+const searchForm = document.querySelector('.search-bar');
+searchForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const query = searchForm.querySelector('input[name="q"]').value;
+
+    if (typeof searchArticles === 'function') {
+        const results = searchArticles(query);
+        sidebar.style.display = 'none';
+        container.style.gridTemplateColumns = '1fr';
+
+        if (results && results.length > 0) {
+            mainSection.innerHTML = `
+                <div style="background: var(--card-bg); padding: 2rem; border-radius: 8px; max-width: 760px; margin: 0 auto;">
+                    <h2>Résultats de recherche pour "${query}"</h2>
+                    <ul style="margin: 1.4rem 0; list-style: none; padding: 0;">
+                        ${results.map(article => {
+                            const imgUrl = article.image || (article.infobox && article.infobox.image) || '';
+                            const descriptionAuto = getAutoDescription(article);
+
+                            return `
+                                <li style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px dashed #eee; display: flex; gap: 0.8rem; align-items: flex-start;">
+                                    ${imgUrl ? `<img src="${imgUrl}" alt="${article.title}" style="width: 76px; height: 76px; object-fit: cover; border-radius: 4px; flex-shrink: 0; border: 1px solid #edf2f7;">` : ''}
+                                    <div>
+                                        <a href="#${article.id}" style="color: var(--secondary-color); font-weight: bold; text-decoration: none; font-size: 0.98rem; display: inline-block; margin-bottom: 0.15rem;">${article.title}</a>
+                                        <p style="font-size: 0.85rem; color: #666; margin: 0; line-height: 1.35;">${descriptionAuto}</p>
+                                    </div>
+                                </li>
+                            `;
+                        }).join('')}
+                    </ul>
+                    <a href="#" onclick="window.location.hash = ''; restoreHomeLayout(); return false;" style="color: var(--primary-color); font-weight: bold; text-decoration: none; font-size: 0.9rem;">← Accueil</a>
+                </div>
+            `;
+        } else {
+            mainSection.innerHTML = `<div style="background: var(--card-bg); padding: 2rem; border-radius: 8px; text-align: center; max-width: 560px; margin: 0 auto;"><h2>Aucun résultat pour "${query}"</h2><a href="#" style="color: var(--secondary-color); font-weight: bold; text-decoration: none; font-size: 0.9rem;">← Retour à l'accueil</a></div>`;
+        }
+    }
+});
+
+function setDiscoView(wrapperId, view, btnElement) {
+    const wrapper = document.getElementById(wrapperId);
+    if (!wrapper) return;
+
+    wrapper.setAttribute('data-view', view);
+
+    const switchContainer = btnElement ? btnElement.closest('.disco-view-switch') : wrapper.querySelector('.disco-view-switch');
+    if (switchContainer) {
+        switchContainer.querySelectorAll('.disco-view-btn').forEach((btn) => {
+            btn.classList.toggle('is-active', btn.getAttribute('data-view') === view);
+        });
+    }
+
+    const strip = wrapper.querySelector('.disco-strip');
+    if (strip && view === 'strip') {
+        strip.scrollLeft = 0;
+        const prevBtn = wrapper.querySelector('[id$="-prev"]');
+        const nextBtn = wrapper.querySelector('[id$="-next"]');
+        if (strip.id && prevBtn && nextBtn) {
+            updateStripArrows(strip.id, prevBtn.id, nextBtn.id);
+        }
+    }
+}
+function updateArticlesCount() {
+    const countEl = document.getElementById('articles-count');
+    if (!countEl) return;
+
+    const total = Array.isArray(articlesRepository) ? articlesRepository.length : 0;
+    const label = total > 1 ? 'articles' : 'article';
+    countEl.textContent = `${total} ${label} répertoriés`;
+}
+</script>
 </body>
 </html>

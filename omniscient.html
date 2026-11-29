@@ -350,6 +350,10 @@
             margin: 1rem 0 1.4rem 0;
         }
 
+.hidden {
+    display: none !important;
+}
+
         .disco-controls {
             display: flex;
             align-items: center;
@@ -1602,7 +1606,7 @@ function initHomeContent() {
         `;
         recentListContainer.appendChild(li);
     });
-updateArticlesCount();
+
 }
 
 initHomeContent();
@@ -2607,23 +2611,22 @@ function setDiscoView(wrapperId, view, btnElement) {
         }
     }
 }
-function updateArticlesCount() {
-    const countEl = document.getElementById('articles-count');
-    if (!countEl) return;
-
-    const total = Array.isArray(articlesRepository) ? articlesRepository.length : 0;
-    const label = total > 1 ? 'articles' : 'article';
-    countEl.textContent = `${total} ${label} répertoriés`;
-}
-    function updateHeroVideo() {
+function updateHeroVideo() {
     const heroVideo = document.getElementById('home-hero-video');
-    const viewSearch = document.getElementById('view-search');
-    if (!heroVideo || !viewSearch) return;
-    heroVideo.classList.toggle('hidden', viewSearch.classList.contains('hidden'));
+    if (!heroVideo) return;
+
+    const hash = window.location.hash.replace(/^#/, '');
+    const isSearchView = Boolean(document.querySelector('main h2')?.textContent.startsWith('Résultats de recherche'));
+    heroVideo.classList.toggle('hidden', Boolean(hash) || isSearchView);
 }
 
 window.addEventListener('hashchange', updateHeroVideo);
 window.addEventListener('DOMContentLoaded', updateHeroVideo);
+document.addEventListener('click', (e) => {
+    if (e.target.closest('a[href^="#"], button[type="submit"]')) {
+        setTimeout(updateHeroVideo, 0);
+    }
+});
 </script>
 </body>
 </html>

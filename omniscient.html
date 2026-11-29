@@ -2615,6 +2615,15 @@ function updateArticlesCount() {
     const label = total > 1 ? 'articles' : 'article';
     countEl.textContent = `${total} ${label} répertoriés`;
 }
+    function updateHeroVideo() {
+    const heroVideo = document.getElementById('home-hero-video');
+    const viewSearch = document.getElementById('view-search');
+    if (!heroVideo || !viewSearch) return;
+    heroVideo.classList.toggle('hidden', viewSearch.classList.contains('hidden'));
+}
+
+window.addEventListener('hashchange', updateHeroVideo);
+window.addEventListener('DOMContentLoaded', updateHeroVideo);
 </script>
 </body>
 </html>

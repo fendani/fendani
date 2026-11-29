@@ -1918,18 +1918,7 @@ function updateArticleHeadingsFont() {
         h.style.fontFamily = titleFont;
     });
 }
-
-function restoreHomeLayout() {
-    mainSection.style.display = 'block';
-    container.style.maxWidth = '1200px';
-    container.style.gap = '1.5rem';
-    container.style.alignItems = '';
-    container.style.gridTemplateColumns = window.innerWidth >= 768 ? '2fr 1fr' : '1fr';
-    sidebar.style.display = 'flex';
-    mainSection.innerHTML = homeHTML;
-}
-
-function restoreHomeLayout() {
+    function restoreHomeLayout() {
     mainSection.style.display = 'block';
     container.style.maxWidth = '1200px';
     container.style.gap = '1.5rem';
@@ -1938,6 +1927,7 @@ function restoreHomeLayout() {
     sidebar.style.display = 'flex';
     mainSection.innerHTML = homeHTML;
     updateArticlesCount();
+    updateHeroVideo();
 }
 
 function checkRoute() {
@@ -2607,23 +2597,17 @@ function setDiscoView(wrapperId, view, btnElement) {
         }
     }
 }
-function updateArticlesCount() {
-    const countEl = document.getElementById('articles-count');
-    if (!countEl) return;
-
-    const total = Array.isArray(articlesRepository) ? articlesRepository.length : 0;
-    const label = total > 1 ? 'articles' : 'article';
-    countEl.textContent = `${total} ${label} répertoriés`;
-}
-    function updateHeroVideo() {
+function updateHeroVideo() {
     const heroVideo = document.getElementById('home-hero-video');
-    const viewSearch = document.getElementById('view-search');
-    if (!heroVideo || !viewSearch) return;
-    heroVideo.classList.toggle('hidden', viewSearch.classList.contains('hidden'));
+    if (!heroVideo) return;
+
+    const isHome = !window.location.hash && sidebar.style.display !== 'none';
+    heroVideo.style.display = isHome ? 'block' : 'none';
 }
 
-window.addEventListener('hashchange', updateHeroVideo);
-window.addEventListener('DOMContentLoaded', updateHeroVideo);
+window.addEventListener('hashchange', () => setTimeout(updateHeroVideo, 0));
+window.addEventListener('DOMContentLoaded', () => setTimeout(updateHeroVideo, 0));
+document.addEventListener('submit', () => setTimeout(updateHeroVideo, 0));
 </script>
 </body>
 </html>

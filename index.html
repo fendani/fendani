@@ -1391,7 +1391,12 @@ document.addEventListener("click", event => {
 
     jouerSon(bouton.dataset.audio);
 });
-
+const heroVideo = document.getElementById('home-hero-video');
+function updateHeroVideo() {
+    if (heroVideo) heroVideo.style.display = window.location.hash ? 'none' : 'block';
+}
+window.addEventListener('hashchange', updateHeroVideo);
+window.addEventListener('DOMContentLoaded', updateHeroVideo);
     </script>
 </body>
 </html>
